@@ -1,0 +1,15 @@
+21A329__iPhone11,2_4_6
+19A346__iPhone11,2_4_6_iPhone12,3_5
+19C56__iPhone11,2_4_6_iPhone12,3_5
+19E241__iPhone11,2_4_6_iPhone12,3_5
+19H12__iPhone11,2_4_6_iPhone12,3_5
+20A362__iPhone11,2_4_6
+20C65__iPhone11,2_4_6
+20F66__iPhone11,2_4_6
+21C62__iPhone11,2_4_6
+21F79__iPhone11,2_4_6
+22A3354__iPhone11,2_4_6
+22D63__iPhone11,2_4_6
+22G86__iPhone11,2_4_6
+23A341__iPhone12,1
+23C55__iPhone12,1
