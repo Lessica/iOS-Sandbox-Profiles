@@ -65,6 +65,17 @@ The committed dataset spans builds from `19A346` through `23C55`, covering multi
 - Directory names follow build identifiers rather than marketing version names.
 - Different targets may cover one device or multiple devices when the extracted profile data is shared.
 
+## Acknowledgements
+
+This repository builds on the work of two upstream projects.
+
+- [blacktop/ipsw](https://github.com/blacktop/ipsw) provides the firmware extraction and Mach-O analysis capabilities that make kernelcache and sandbox component recovery practical.
+- [SandBlaster](https://github.com/cellebrite-labs/sandblaster) provides the sandbox profile reversing foundation that makes the binary collections readable and comparable.
+
+Their work made this profile archive possible.
+
+This repository uses a modified SandBlaster fork maintained at [Lessica/sandblaster](https://github.com/Lessica/sandblaster).
+
 ## License
 
 This repository is licensed under the BSD 3-Clause License. See [LICENSE](LICENSE).
