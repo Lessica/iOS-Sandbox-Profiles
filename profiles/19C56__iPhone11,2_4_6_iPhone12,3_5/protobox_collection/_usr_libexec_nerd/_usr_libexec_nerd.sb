@@ -1,0 +1,22 @@
+(version 1)
+(allow default)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "IOSurfaceRootUserClient"))
+		(require-not (iokit-user-client-class "IOMobileFramebufferUserClient"))))
+(deny iokit-open-service
+	(require-all
+		(require-not (iokit-user-client-class "IOSurfaceRoot"))
+		(iokit-user-client-class "AppleMobileADBE0")))
+(deny iokit-set-properties
+	(require-all
+		(iokit-property "NormalModeEnable")
+		(iokit-user-client-class "AppleMobileADBE0")))
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.logd.events"))
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.system.logger"))
+		(require-not (global-name "com.apple.remoted"))
+		(global-name "com.apple.cfprefsd.daemon")
+		(global-name "com.apple.logd")))

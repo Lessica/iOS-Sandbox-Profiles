@@ -1,0 +1,23 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-issue-extension)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.remoted"))
+		(require-not (extension com.apple.pluginkit.plugin-service))
+		(require-not (extension com.apple.webkit.extension.mach))
+		(require-not (extension com.apple.app-sandbox.mach))
+		(global-name "com.apple.logd")))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | open | sys_close | getfsstat | getpid | getuid | geteuid | access | sys_dup | getegid | sigaction | getgid | ioctl | munmap | mprotect | madvise | sys_fcntl | socket | pread | csops | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | mmap | lseek | sysctl | getattrlist | fsctl | shm_open | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | issetugid | __pthread_sigmask | __disable_threadsignal | proc_info | stat64 | sys_fstat64 | getfsstat64 | bsdthread_create | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | openat | fstatat | fstatat64 | bsdthread_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | objc_bp_assist_cfg_np | sys_ulock_wait2 | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until)))

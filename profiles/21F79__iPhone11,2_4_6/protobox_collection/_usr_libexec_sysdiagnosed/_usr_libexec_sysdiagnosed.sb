@@ -1,0 +1,4 @@
+(version 1)
+(allow default)
+(deny system-kas-info)
+(deny storage-class-map)

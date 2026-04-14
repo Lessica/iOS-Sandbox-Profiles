@@ -1,0 +1,53 @@
+(version 1)
+(allow default)
+(deny file-ioctl
+	(require-all
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 113)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 109)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 112)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 108)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 121)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 127)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 106)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "h" 4)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "B" 117)))
+		(ioctl-command-regex [UNSUPPORTED](_IO "B" 103))
+		(ioctl-command-regex [UNSUPPORTED](_IO "B" 102))))
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "IOUserUserClient"))
+		(require-not (extension com.apple.app-sandbox.iokit-client))
+		(iokit-user-client-class "IO80211APIUserClient")))
+(deny iokit-open-service
+	(require-all
+		(require-not (iokit-user-client-class "IOUserNetworkWLAN"))
+		(require-not (iokit-user-client-class "IOUserNetworkEthernet"))
+		(require-not (iokit-user-client-class "AppleBCMWLANIO80211APSTAInterface"))))
+(deny iokit-set-properties)
+(deny mach-issue-extension)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.system.logger"))
+		(require-not (extension com.apple.pluginkit.plugin-service))
+		(require-not (extension com.apple.webkit.extension.mach))
+		(require-not (extension com.apple.app-sandbox.mach))
+		(global-name "com.apple.logd")
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.cfprefsd.daemon")))
+(deny socket-ioctl
+	(require-all
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 33)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 17)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 56)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 16)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "e" 2)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 37)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 201)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "i" 200)))))
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | sys_close | link | unlink | sys_chdir | sys_fchdir | chmod | chown | getfsstat | getpid | getuid | geteuid | recvfrom | access | chflags | fchflags | getppid | sys_dup | pipe | getegid | sigaction | getgid | sigprocmask | sigaltstack | ioctl | symlink | readlink | umask | munmap | mprotect | madvise | getgroups | sys_getdtablesize | sys_dup2 | sys_fcntl | select | fsync | socket | connect | getpriority | bind | gettimeofday | getrusage | getsockopt | writev | fchown | fchmod | rename | sys_flock | sendto | socketpair | mkdir | rmdir | utimes | pread | pwrite | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | stat | sys_fstat | lstat | pathconf | sys_fpathconf | getrlimit | setrlimit | mmap | lseek | truncate | ftruncate | sysctl | open_dprotected_np | getattrlist | setattrlist | fgetattrlist | fsetattrlist | getxattr | fgetxattr | setxattr | fsetxattr | removexattr | fremovexattr | listxattr | flistxattr | fsctl | ffsctl | shm_open | shm_unlink | sys_sysctlbyname | stat_extended | lstat_extended | sys_fstat_extended | chmod_extended | fchmod_extended | access_extended | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | issetugid | __pthread_sigmask | __disable_threadsignal | __pthread_canceled | proc_info | stat64 | sys_fstat64 | lstat64 | stat64_extended | lstat64_extended | sys_fstat64_extended | getdirentries64 | statfs64 | fstatfs64 | getfsstat64 | __pthread_chdir | __pthread_fchdir | getauid | bsdthread_create | bsdthread_terminate | lchown | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | fsync_nocancel | writev_nocancel | pread_nocancel | pwrite_nocancel | fsgetpath | sys_fileport_makeport | sys_fileport_makefd | guarded_open_np | guarded_close_np | change_fdguard_np | getattrlistbulk | clonefileat | openat | openat_nocancel | renameat | faccessat | fchmodat | fchownat | fstatat | fstatat64 | unlinkat | mkdirat | bsdthread_ctl | guarded_open_dprotected_np | guarded_write_np | guarded_pwrite_np | renameatx_np | mremap_encrypted | persona | work_interval_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | terminate_with_payload | abort_with_payload | setattrlistat | os_fault_with_payload | objc_bp_assist_cfg_np | shared_region_map_and_slide_2_np | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until | MSC_mach_wait_until | MSC_mach_timebase_info_trap)))

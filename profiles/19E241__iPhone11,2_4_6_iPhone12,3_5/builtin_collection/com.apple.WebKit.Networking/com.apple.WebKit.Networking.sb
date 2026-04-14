@@ -1,0 +1,321 @@
+(version 1)
+(deny default)
+(allow darwin-notification-post)
+(allow dynamic-code-generation)
+(allow file-clone)
+(allow file-issue-extension
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(require-all
+		(extension-class "com.apple.nsurlstorage.extension-cache")
+		(extension com.apple.security.exception.files.home-relative-path.read-write)
+		(require-any (literal "/private/var/root/Library/Caches/")
+(literal-prefix "${FRONT_USER_HOME}/Library/Caches/")))
+	(require-all
+		(extension com.apple.sandbox.executable)
+		(require-not (literal))
+		(require-any
+			(extension-class "com.apple.app-sandbox.read")
+			(extension-class "com.apple.nsurlsessiond.readonly")))
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Library")
+			(subpath "/Library/RegionFeatures")))
+	(require-all
+		(extension-class "com.apple.nsurlstorage.extension-cache")
+		(extension com.apple.app-sandbox.read-write)))
+(allow file-link)
+(allow file-map-executable
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(require-all
+		(extension com.apple.sandbox.executable)
+		(literal)))
+(allow file-read*
+	(subpath "/private/var/preferences/Logging")
+	(literal "/dev/urandom")
+	(literal "/private/var/db/com.apple.networkextension.")
+	(literal "/private/var/preferences/com.apple.networkextension.uuidcache.plist")
+	(literal-prefix "${HOME}/Library/Preferences/com.apple.CFNetwork.plist")
+	(subpath "/usr/lib")
+	(subpath "/private/var/db/timezone")
+	(subpath "/Library/RegionFeatures")
+	(literal "/dev/dtracehelper")
+	(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+	(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+	(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.nsurlstoragedresources/Library/dafsaData.bin")
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(subpath "/usr/share")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+	(subpath "/System/Library")
+	(extension com.apple.sandbox.executable)
+	(require-all
+		(literal "/private/var/preferences/com.apple.networkextension.plist")
+		(require-any
+			(entitlement-load 2553)
+			(require-any (subpath-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+(subpath-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo"))
+			(extension com.apple.app-sandbox.read-write)
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+			(extension com.apple.app-sandbox.read)
+			(literal "/")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(literal "/private/etc/hosts")))
+	(require-all
+		(require-not (literal "/private/var/preferences/com.apple.security.plist"))
+		(require-not (literal "/private/var/preferences/com.apple.NetworkStatistics.plist"))
+		(require-any
+			(literal "/private/var/preferences/com.apple.networkd.plist")
+			(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+			(require-any (subpath-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+(subpath-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo"))
+			(extension com.apple.app-sandbox.read-write)
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+			(extension com.apple.app-sandbox.read)
+			(literal "/")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(literal "/private/etc/hosts"))))
+(allow file-read-data
+	(literal "/usr/local/lib/log")
+	(require-all
+		(literal)
+		(require-not (extension com.apple.sandbox.executable))))
+(allow file-read-metadata
+	(require-all
+		(require-not (literal-prefix "${HOME}/Library/Caches/powerlog.launchd"))
+		(require-any
+			(literal-prefix "${HOME}/Library/Preferences")
+			(require-not (literal "/private/var/run/syslog"))
+			(vnode-type SYMLINK)
+			(literal-prefix "${HOME}"))))
+(allow file-test-existence)
+(allow file-write*
+	(extension com.apple.app-sandbox.read-write))
+(allow file-write-create
+	(require-all
+		(require-not (vnode-type SYMLINK))
+		(require-not (literal-prefix "${HOME}/Library/Logs/CrashReporter/CFNetwork_"))))
+(allow file-write-data
+	(literal "/dev/dtracehelper"))
+(allow fs-quota*)
+(allow fs-quota-get)
+(allow fs-quota-on)
+(allow fs-quota-off)
+(allow fs-quota-set*)
+(allow fs-quota-set-limits)
+(allow fs-quota-set-usage)
+(allow fs-quota-stat)
+(allow fs-quota-sync)
+(allow fs-snapshot-mount)
+(allow iokit-get-properties)
+(allow iokit-open-user-client
+	(iokit-user-client-class "AppleKeyStoreUserClient"))
+(allow iokit-open-service)
+(allow ipc-posix-sem-open
+	(ipc-posix-name "containermanagerd.fb_check"))
+(allow ipc-posix-shm-read-data
+	(require-not (ipc-posix-name "/com.apple.AppSSO.version")))
+(allow mach-bootstrap)
+(allow mach-cross-domain-lookup)
+(allow mach-derive-port)
+(allowallow mach-kernel-endpoint)
+(allow mach-lookup
+	(global-name "com.apple.tccd")
+	(require-all
+		(local-name-regex #".+")
+		(require-not (extension com.apple.security.exception.mach-lookup.local-name)))
+	(require-all
+		(extension com.apple.security.exception.mach-lookup.global-name)
+		(require-not (global-name-regex #".+"))
+		(require-not (xpc-service-name-regex #".+"))
+		(require-any
+			(global-name "com.apple.system.libinfo.muser")
+			(require-all
+				(require-not (global-name "com.apple.ctkd.token-client"))
+				(require-not (global-name "com.apple.managedconfiguration.profiled.public"))
+				(require-not (global-name "com.apple.distributed_notifications@1v3"))
+				(require-any
+					(global-name "com.apple.logd")
+					(global-name "com.apple.logd.events")
+					(global-name "com.apple.runningboard")
+					(global-name "com.apple.system.notification_center")))))
+	(require-all
+		(require-not (global-name "com.apple.mobilegestalt.xpc"))
+		(require-any
+			(global-name "com.apple.webkit.adattributiond.service")
+			(global-name "com.apple.nesessionmanager.content-filter")
+			(global-name "com.apple.ProgressReporting")
+			(global-name "com.apple.containermanagerd")
+			(global-name "com.apple.siri.context.service")
+			(global-name "com.apple.lsd.mapdb")
+			(global-name "com.apple.ctcategories.service")
+			(require-all
+				(global-name "com.apple.diagnosticd")
+				(require-not (xpc-service-name-regex #".+"))
+				(require-any
+					(global-name "com.apple.system.libinfo.muser")
+					(require-all
+						(require-not (global-name "com.apple.ctkd.token-client"))
+						(require-not (global-name "com.apple.managedconfiguration.profiled.public"))
+						(require-not (global-name "com.apple.distributed_notifications@1v3"))
+						(require-any
+							(global-name "com.apple.logd")
+							(global-name "com.apple.logd.events")
+							(global-name "com.apple.runningboard")
+							(global-name "com.apple.system.notification_center")))))
+			(require-all
+				(global-name "com.apple.analyticsd")
+				(require-not (xpc-service-name-regex #".+"))
+				(require-any
+					(global-name "com.apple.system.libinfo.muser")
+					(require-all
+						(require-not (global-name "com.apple.ctkd.token-client"))
+						(require-not (global-name "com.apple.managedconfiguration.profiled.public"))
+						(require-not (global-name "com.apple.distributed_notifications@1v3"))
+						(require-any
+							(global-name "com.apple.logd")
+							(global-name "com.apple.logd.events")
+							(global-name "com.apple.runningboard")
+							(global-name "com.apple.system.notification_center")))))
+			(require-all
+				(global-name "com.apple.aggregated")
+				(require-not (xpc-service-name-regex #".+"))
+				(require-any
+					(global-name "com.apple.system.libinfo.muser")
+					(require-all
+						(require-not (global-name "com.apple.ctkd.token-client"))
+						(require-not (global-name "com.apple.managedconfiguration.profiled.public"))
+						(require-not (global-name "com.apple.distributed_notifications@1v3"))
+						(require-any
+							(global-name "com.apple.logd")
+							(global-name "com.apple.logd.events")
+							(global-name "com.apple.runningboard")
+							(global-name "com.apple.system.notification_center")))))
+			(require-all
+				(require-not (global-name "com.apple.FileCoordination"))
+				(require-not (global-name "com.apple.dmd.policy"))
+				(require-any
+					(global-name "com.apple.passd.library")
+					(global-name "com.apple.passd.in-app-payment")
+					(require-all
+						(require-not (global-name "com.apple.securityd"))
+						(require-not (global-name "com.apple.ocspd"))
+						(require-any
+							(global-name "com.apple.accountsd.accountmanager")
+							(global-name "com.apple.GSSCred")
+							(global-name "com.apple.nehelper")
+							(require-all
+								(require-not (global-name "com.apple.cookied"))
+								(require-any
+									(global-name "com.apple.cfnetwork.cfnetworkagent")
+									(global-name "com.apple.cfnetwork.AuthBrokerAgent")
+									(require-all
+										(require-not (global-name "com.apple.ak.auth.xpc"))
+										(require-not (global-name "com.apple.nsurlsessiond"))
+										(require-not (global-name "com.apple.nsurlstorage-cache"))
+										(require-not (global-name "com.apple.ak.anisette.xpc"))
+										(require-any
+											(require-all
+												(global-name "com.apple.networkd_privileged")
+												(require-any
+													(entitlement-load 3833)
+													(entitlement-load 3839)
+													(entitlement-load 3844)
+													(entitlement-load 3850)
+													(entitlement-load 3828)))
+											(require-all
+												(require-not (global-name "com.apple.networkd"))
+												(require-any
+													(global-name "com.apple.usymptomsd")
+													(global-name "com.apple.trustd")
+													(global-name "com.apple.AppSSO.service-xpc")
+													(global-name "com.apple.symptoms.symptomsd.managed_events")
+													(require-all
+														(require-not (global-name "com.apple.commcenter.xpc"))
+														(require-not (global-name "com.apple.commcenter.cupolicy.xpc"))
+														(require-not (global-name "com.apple.symptomsd"))
+														(require-any
+															(global-name "com.apple.SystemConfiguration.NetworkInformation")
+															(global-name "com.apple.SystemConfiguration.configd")
+															(require-all
+																(require-not (global-name "com.apple.SystemConfiguration.DNSConfiguration"))
+																(require-not (global-name "com.apple.SystemConfiguration.helper"))
+																(require-not (global-name "com.apple.SystemConfiguration.PPPController"))
+																(require-not (global-name "com.apple.SystemConfiguration.SCNetworkReachability"))
+																(require-any
+																	(global-name "com.apple.nesessionmanager")
+																	(global-name "com.apple.dnssd.service")
+																	(require-not (global-name "com.apple.PowerManagement.control")))))))))))))))))))
+(allow necp-client-open)
+(allow network*
+	(local tcp "*:*")
+	(local udp "*:*")
+	(remote tcp "*:*")
+	(remote udp "*:*"))
+(allow network-outbound
+	(require-all
+		(require-not (remote tcp "localhost:62078"))
+		(require-any
+			(literal "/private/var/run/mDNSResponder")
+			(control-name "com.apple.netsrc")
+			(remote tcp "*:*")
+			(remote udp "*:*"))))
+(allow process-info-codesignature)
+(allow process-info-pidinfo)
+(allow socket-option*)
+(allow socket-option-set)
+(allow syscall*)
+(allow syscall-mach)
+(allow sysctl*
+	(machtrap-number-bitmask-regex MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_mach_reply_port | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_mach_generate_activity_id | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until | MSC_mk_timer_create | MSC_mach_timebase_info_trap))
+(allow sysctl-read
+	(extension com.apple.security.exception.sysctl.read-write))
+(allow sysctl-write
+	(require-any (sysctl-name "kern.ostype")
+(sysctl-name "kern.osrelease"))
+	(sysctl-name "kern.proc.pid.")
+	(require-any (sysctl-name "hw.activecpu")
+(sysctl-name "hw.pagesize_compat"))
+	(sysctl-name "kern.maxfilesperproc")
+	(sysctl-name "kern.version")
+	(sysctl-name "kern.bootargs")
+	(require-any (sysctl-name "kern.secure_kernel")
+(sysctl-name "kern.osproductversion")
+(sysctl-name "kern.osvariant_status"))
+	(extension com.apple.security.exception.sysctl.read-write)
+	(sysctl-name "kern.hostname")
+	(sysctl-name "vm.footprint_suspend")
+	(sysctl-name "kern.osversion")
+	(sysctl-name "hw.ncpu")
+	(sysctl-name "net.routetable.")
+	(extension com.apple.security.exception.sysctl.read-only)
+	(require-any (sysctl-name "hw.memsize")
+(sysctl-name "hw.machine"))
+	(entitlement-load 912)
+	(require-any (sysctl-name "kern.proc.")
+(sysctl-name "kern.procargs2.")))
+(allow system-automount)
+(allow system-fsctl)
+(allow system-memorystatus-control)
+(allow system-necp-client-action)
+(allow system-nfssvc)
+(allow system-reboot
+	(require-all
+		(require-not (privilege-id "PRIV_GLOBAL_PROC_INFO"))
+		(privilege-id "PRIV_NET_PRIVILEGED_SOCKET_DELEGATE")
+		(entitlement-load 13910)))
+(allow system-suspend-resume
+	(socket-domain 39)
+	(require-all
+		(require-not (socket-domain AF_ROUTE))
+		(socket-domain AF_SYSTEM)
+		(socket-protocol 2)))
+(allow managed-preference-read
+	(preference-domain "com.apple.CFNetwork")
+	(preference-domain "kCFPreferencesAnyApplication")
+	(extension com.apple.security.exception.shared-preference.read-only))
+(allow user-preference-write
+	(preference-domain "kCFPreferencesAnyApplication")
+	(extension com.apple.security.exception.managed-preference.read-only))

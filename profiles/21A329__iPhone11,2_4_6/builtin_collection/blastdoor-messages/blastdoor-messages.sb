@@ -1,0 +1,476 @@
+(version 1)
+(deny default)
+(allow file-clone
+	(require-all
+		(extension com.apple.blastdoor.read-write)
+		(require-any
+			(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+			(require-any (subpath "/private/var/tmp/com.apple.messages/Wallpapers")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/Wallpapers"))))
+	(require-all
+		(extension com.apple.app-sandbox.read-write)
+		(require-any
+			(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+			(require-any (subpath "/private/var/tmp/com.apple.messages/Wallpapers")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/Wallpapers")))))
+(allow file-lock)
+(allow file-read*
+	(require-any (literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist"))
+	(require-any (literal "/private/var/Managed Preferences/mobile/com.apple.UIKit.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.UIKit.plist"))
+	(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+	(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)
+			(extension com.apple.blastdoor.read-write)
+			(extension com.apple.app-sandbox.read-write)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.messages/Wallpapers")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/Wallpapers"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)
+			(extension com.apple.blastdoor.read-write)
+			(extension com.apple.app-sandbox.read-write)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.facetimemessagestored/IncomingVideoVoiceMail")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.facetimemessagestored/IncomingVideoVoiceMail"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(debug-mode)
+		(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.TelephonyUtilities/SharePlayActivityImages")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+(subpath-prefix "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+(subpath-prefix "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath "/private/var/tmp/com.apple.messages")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.identityservicesd")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.identityservicesd"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/tmp/com[UNSUPPORTED]apple[UNSUPPORTED]MobileSMS/?")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.imtransferagent")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.imtransferagent"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(literal "/private/var/")
+		(subpath-prefix "${FRONT_USER_HOME}")
+		(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath-prefix "${HOME}/Library/SMS")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read))))
+(allow file-read-metadata
+	(require-any (literal-prefix "${FRONT_USER_HOME}")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences"))
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-not (literal "/private/var/run/syslog"))))
+(allow file-test-existence)
+(allow file-write*
+	(require-all
+		(extension com.apple.blastdoor.read-write)
+		(require-any
+			(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+			(require-any (subpath "/private/var/tmp/com.apple.messages/Wallpapers")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/Wallpapers"))))
+	(require-all
+		(extension com.apple.app-sandbox.read-write)
+		(require-any
+			(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+			(require-any (subpath "/private/var/tmp/com.apple.messages/Wallpapers")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/Wallpapers")))))
+(allow file-write-data
+	(literal "/dev/dtracehelper")
+	(literal "/dev/null")
+	(literal "/dev/zero"))
+(allow file-write-flags
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.messages/PassPreview")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages/PassPreview"))
+		(require-not (extension com.apple.blastdoor.read-write))
+		(require-not (extension com.apple.app-sandbox.read-write))))
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow process-codesigning)
+(allow process-legacy-codesigning-entitlements-blob-get)
+(allow process-legacy-codesigning-entitlements-der-blob-get)
+(allow process-legacy-codesigning-status-get)
+(allow syscall-unix
+	(syscall-number-bitmask-regex exit | write | open | sys_close | unlink | chmod | chown | getuid | geteuid | access | chflags | fchflags | kill | sys_dup | getegid | getgid | sigprocmask | ioctl | readlink | munmap | mprotect | madvise | sys_fcntl | socket | connect | gettimeofday | writev | fchown | fchmod | utimes | futimes | pread | pwrite | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | pathconf | mmap | lseek | sysctl | getattrlist | setxattr | fsetxattr | removexattr | fremovexattr | shm_open | sys_sysctlbyname | chmod_extended | fchmod_extended | gettid | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvsignal | psynch_cvwait | psynch_cvclrprepost | process_policy | issetugid | __pthread_kill | __pthread_sigmask | __disable_threadsignal | proc_info | lstat64 | getdirentries64 | getfsstat64 | bsdthread_create | bsdthread_terminate | lchown | bsdthread_register | workq_open | workq_kernreturn | __mac_syscall | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | writev_nocancel | pwrite_nocancel | __semwait_signal_nocancel | clonefileat | openat | openat_nocancel | fchmodat | fchownat | fstatat64 | unlinkat | bsdthread_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | fclonefileat | abort_with_payload | os_fault_with_payload | objc_bp_assist_cfg_np | sys_ulock_wait2)
+	(require-all
+		(require-not (syscall-number necp_open))
+		(require-not (syscall-number necp_client_action))
+		(require-any
+			(syscall-number statfs)
+			(syscall-number kevent)
+			(syscall-number sys_fstat)
+			(syscall-number psynch_rw_upgrade)
+			(syscall-number __pthread_markcancel)
+			(syscall-number fstatfs)
+			(syscall-number guarded_close_np)
+			(syscall-number lstat)
+			(syscall-number kevent64)
+			(syscall-number psynch_rw_yieldwrlock)
+			(syscall-number sigaction)
+			(syscall-number __sigwait)
+			(syscall-number fstatfs64)
+			(syscall-number sys_preadv)
+			(syscall-number sigpending)
+			(syscall-number fstatat)
+			(syscall-number pread_nocancel)
+			(syscall-number proc_rlimit_control)
+			(syscall-number getrlimit)
+			(syscall-number psynch_rw_unlock2)
+			(syscall-number stat64_extended)
+			(syscall-number getfsstat)
+			(syscall-number csrctl)
+			(syscall-number sigreturn)
+			(syscall-number psynch_rw_wrlock)
+			(syscall-number sendto)
+			(syscall-number sys_fstat64)
+			(syscall-number sigsuspend)
+			(syscall-number mkdir_extended)
+			(syscall-number psynch_rw_unlock)
+			(syscall-number sendmsg_nocancel)
+			(syscall-number mremap_encrypted)
+			(syscall-number readv)
+			(syscall-number sys_fstat_extended)
+			(syscall-number psynch_rw_longrdlock)
+			(syscall-number sigaltstack)
+			(syscall-number sys_preadv_nocancel)
+			(syscall-number setrlimit)
+			(syscall-number psynch_rw_rdlock)
+			(syscall-number stat64)
+			(syscall-number read)
+			(syscall-number stat)
+			(syscall-number stat_extended)
+			(syscall-number sys_fstat64_extended)
+			(syscall-number sendto_nocancel)
+			(syscall-number lstat_extended)
+			(syscall-number sendmsg)
+			(syscall-number kevent_id)
+			(syscall-number __sigwait_nocancel)
+			(syscall-number __pthread_canceled)
+			(syscall-number readv_nocancel)
+			(syscall-number mkdirat)
+			(syscall-number read_nocancel)
+			(syscall-number lstat64_extended)
+			(syscall-number kevent_qos)
+			(syscall-number psynch_rw_downgrade)
+			(require-all
+				(syscall-number setattrlist)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number __pthread_chdir)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number setattrlistat)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number flistxattr)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number __channel_open)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number mkdir)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number fsetattrlist)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number ffsctl)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number faccessat)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number statfs64)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number getrusage)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number rmdir)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number getattrlistbulk)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number umask)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number getxattr)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number __pthread_fchdir)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number pipe)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number rename)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number change_fdguard_np)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number sys_fpathconf)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number listxattr)
+				(require-any
+					(state-flag)
+					(syscall-number getfsstat64)
+					(syscall-number sigprocmask)
+					(syscall-number sigsuspend_nocancel)
+					(syscall-number psynch_cvwait)))
+			(require-all
+				(syscall-number getpid)
+				(state-flag))
+			(require-all
+				(syscall-number fsgetpath)
+				(state-flag))
+			(require-all
+				(syscall-number shared_region_check_np)
+				(state-flag))
+			(require-all
+				(require-not (state-flag))
+				(require-any
+					(syscall-number map_with_linking_np)
+					(syscall-number sys_ulock_wait)
+					(syscall-number getegid)
+					(syscall-number psynch_cvbroad)
+					(syscall-number madvise)
+					(syscall-number kdebug_typefilter)
+					(syscall-number workq_open)
+					(syscall-number psynch_cvsignal)
+					(syscall-number abort_with_payload)
+					(syscall-number kdebug_trace_string)
+					(syscall-number workq_kernreturn)
+					(syscall-number gettimeofday)
+					(syscall-number access)
+					(syscall-number bsdthread_ctl)
+					(syscall-number socket)
+					(syscall-number gettid)
+					(syscall-number pathconf)
+					(syscall-number psynch_mutexdrop)
+					(syscall-number connect)
+					(syscall-number bsdthread_register)
+					(syscall-number getgid)
+					(syscall-number psynch_rw_wrlock)
+					(syscall-number process_policy)
+					(syscall-number getentropy)
+					(syscall-number sys_fstat64)
+					(syscall-number getuid)
+					(syscall-number mmap)
+					(syscall-number sys_ulock_wait2)
+					(syscall-number psynch_rw_unlock)
+					(syscall-number lstat64)
+					(syscall-number 372)
+					(syscall-number sigaltstack)
+					(syscall-number __pthread_sigmask)
+					(syscall-number __semwait_signal_nocancel)
+					(syscall-number kdebug_trace64)
+					(syscall-number bsdthread_terminate)
+					(syscall-number setrlimit)
+					(syscall-number psynch_rw_rdlock)
+					(syscall-number read)
+					(syscall-number getattrlist)
+					(syscall-number issetugid)
+					(syscall-number pread)
+					(syscall-number sys_ulock_wake)
+					(syscall-number kevent_id)
+					(syscall-number psynch_cvclrprepost)
+					(syscall-number __pthread_kill)
+					(syscall-number getdirentries64)
+					(syscall-number sys_fcntl)
+					(syscall-number os_fault_with_payload)
+					(syscall-number bsdthread_create)
+					(syscall-number geteuid)
+					(syscall-number fstatat64)
+					(syscall-number psynch_mutexwait)
+					(syscall-number munmap)
+					(syscall-number lseek)
+					(syscall-number __mac_syscall)
+					(syscall-number readlink)
+					(syscall-number read_nocancel)
+					(syscall-number mprotect)
+					(syscall-number kevent_qos)
+					(syscall-number __disable_threadsignal)
+					(require-all
+						(require-not (syscall-number iopolicysys))
+						(require-any
+							(syscall-number openat)
+							(syscall-number fstatat)
+							(syscall-number open)
+							(syscall-number sys_crossarch_trap)
+							(syscall-number sys_dup)
+							(require-all
+								(syscall-number memorystatus_control)
+								(debug-mode)))))))))
+(allow syscall-mach
+	(machtrap-number-bitmask-regex MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | machtrap_number_17 | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | MSC_pfz_exit | machtrap_number_65 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until | MSC_mach_timebase_info_trap | machtrap_number_97)
+	(machtrap-number MSC__kernelrpc_mach_port_extract_member_trap)
+	(machtrap-number MSC_pid_for_task)
+	(machtrap-number MSC_thread_self_trap)
+	(machtrap-number MSC_mach_voucher_extract_attr_recipe_trap)
+	(machtrap-number MSC__kernelrpc_mach_port_get_attributes_trap))
+(allow syscall-mig
+	(cc 3643 b426 b424)
+	(require-all
+		(kernel-mig-routine 325)
+		(require-not (state-flag))))
+(allow sysctl-read)
+(allow system-fcntl
+	(fcntl-command F_SETPROTECTIONCLASS)
+	(fcntl-command F_SINGLE_WRITER))
+(allow system-mac-syscall)

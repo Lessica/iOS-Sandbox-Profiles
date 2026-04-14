@@ -1,0 +1,786 @@
+(version 1)
+(deny default)
+(allow darwin-notification-post)
+(allow dynamic-code-generation)
+(allow file-clone)
+(allow file-issue-extension
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(entitlement-load 130)
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.security.exception.files.home-relative-path.read-only)))))
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.security.exception.files.home-relative-path.read-only)))))
+	(require-all
+		(extension com.apple.sandbox.executable)
+		(require-not (literal))
+		(extension-class "com.apple.app-sandbox.read"))
+	(require-all
+		(require-all (require-not (literal "/System/Library/Caches/apticket.der"))
+(require-not (subpath "/System/Library/Caches/com.apple.factorydata"))
+(require-not (subpath "/System/Library/Caches/com.apple.kernelcaches")))
+		(require-not (literal "/usr/standalone/firmware/apticket.der"))
+		(require-any
+			(entitlement-load 125)
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(subpath "/System/Library"))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(subpath "/Library/RegionFeatures")
+					(subpath "/System/Library")))
+			(require-all
+				(literal "/private/var/")
+				(extension com.apple.sandbox.application-group)
+				(require-not (regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Shared/AppGroup/[UNSUPPORTED]+/.com.apple."))
+				(subpath-prefix "${HOME}")
+				(require-not (regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]")))
+			(require-all
+				(extension com.apple.sandbox.executable)
+				(require-any
+					(extension-class "com.apple.quicklook.readonly")
+					(extension-class "com.apple.sharing.airdrop.readonly")
+					(extension-class "com.apple.wcd.readonly")
+					(extension-class "com.apple.aned.read-only")
+					(extension-class "com.apple.mediaserverd.read")
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(extension-class "com.apple.webkit.map-executable"))))
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(literal "/private/var/")
+				(extension com.apple.sandbox.application-group)
+				(require-any
+					(require-all
+						(subpath-prefix "${HOME}")
+						(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+					(require-all
+						(literal "/private/var/PersonaVolumes/")
+						(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(require-all
+						(literal "/private/var/")
+						(extension com.apple.sandbox.application-group)
+						(require-any
+							(require-all
+								(subpath-prefix "${HOME}")
+								(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+							(require-all
+								(literal "/private/var/PersonaVolumes/")
+								(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+					(require-all
+						(extension com.apple.sandbox.container)
+						(require-any
+							(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/StoreKit/?")
+							(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesArtwork")
+							(require-all
+								(literal "/private/var/")
+								(require-any
+									(require-all
+										(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit$")
+										(subpath-prefix "${FRONT_USER_HOME}"))
+									(require-all
+										(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$")
+										(subpath-prefix "${FRONT_USER_HOME}"))))))))
+			(require-all
+				(extension com.apple.sandbox.system-group)
+				(require-any
+					(require-all
+						(entitlement-load 141)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(require-any
+											(require-all
+												(extension-class "com.apple.app-sandbox.read")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))
+											(require-all
+												(extension-class "com.apple.mediaserverd.read")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+					(require-all
+						(entitlement-load 209)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(require-any
+											(require-all
+												(extension-class "com.apple.app-sandbox.read")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))
+											(require-all
+												(extension-class "com.apple.mediaserverd.read")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read-write")
+				(extension com.apple.fileprovider.read-write))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(extension com.apple.fileprovider.read-write))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(literal "/private/var/containers/Data/System/")
+		(require-any
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$"))
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$")))))
+(allow file-link)
+(allow file-read*
+	(subpath "/private/var/preferences/Logging")
+	(require-any (literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/")
+(subpath-prefix "${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-only}")
+(literal-prefix "NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-only}"))
+	(subpath-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-write}")
+	(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+	(extension com.apple.security.exception.files.absolute-path.read-write)
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-write}")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+	(extension com.apple.security.exception.files.home-relative-path.read-only)
+	(extension com.apple.sandbox.executable)
+	(extension com.apple.security.exception.files.absolute-path.read-only)
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(require-any (literal-prefix "${HOME}/Library/CoreDuet/People")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-wal")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-journal"))
+	(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-shm")
+	(entitlement-load 130)
+	(require-all
+		(require-all (require-not (literal "/System/Library/Caches/apticket.der"))
+(require-not (subpath "/System/Library/Caches/com.apple.factorydata"))
+(require-not (subpath "/System/Library/Caches/com.apple.kernelcaches")))
+		(require-not (literal "/usr/standalone/firmware/apticket.der"))
+		(require-any
+			(subpath "/usr/lib")
+			(subpath "/private/var/db/timezone")
+			(subpath "/Library/RegionFeatures")
+			(subpath "/usr/share")
+			(subpath "/System/Library")
+			(entitlement-load 382)
+			(entitlement-load 125)
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+			(entitlement-load 479)
+			(literal "/dev/null")
+			(literal "/dev/aes_0")
+			(literal "/dev/urandom")
+			(require-any (subpath-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+(subpath-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo"))
+			(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+			(literal "/dev/dtracehelper")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+			(literal "/dev/zero")
+			(literal "/dev/random")
+			(subpath "/private/var/db/datadetectors/sys")
+			(require-all
+				(literal "/private/var/")
+				(extension com.apple.sandbox.application-group)
+				(require-not (regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Shared/AppGroup/[UNSUPPORTED]+/.com.apple."))
+				(subpath-prefix "${HOME}")
+				(require-not (regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]")))
+			(require-all
+				(extension com.apple.sandbox.container)
+				(require-any
+					(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/StoreKit/?")
+					(literal)
+					(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesArtwork")
+					(require-all
+						(literal "/private/var/")
+						(subpath-prefix "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit$")
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$")
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+$")))))
+			(require-all
+				(literal "/private/var/")
+				(extension com.apple.sandbox.application-group)
+				(require-any
+					(require-all
+						(subpath-prefix "${HOME}")
+						(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+					(require-all
+						(literal "/private/var/PersonaVolumes/")
+						(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+			(require-all
+				(uid 0)
+				(literal "/private/etc/master.passwd"))
+			(require-all
+				(extension com.apple.sandbox.system-group)
+				(require-any
+					(require-all
+						(entitlement-load 141)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))
+					(require-all
+						(entitlement-load 209)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+			(require-all
+				(vnode-type BLOCK-DEVICE)
+				(vnode-type CHARACTER-DEVICE)
+				(require-any
+					(subpath "/Developer")
+					(subpath "/System/Library/PrivateFrameworks")
+					(literal "/private/etc/passwd")
+					(require-any (literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.bin")
+(literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.plist"))
+					(require-any (literal "/private/etc/group")
+(literal "/private/etc/services"))
+					(literal "/")
+					(subpath "/System/Library/Frameworks")
+					(literal "/private/etc/protocols")
+					(literal "/private/etc/hosts")
+					(literal "/private/etc/fstab")
+					(subpath "/System/Developer")
+					(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(require-any (subpath "/usr/libexec")
+(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist"))
+							(require-any (literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationSetAsideDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist"))))
+					(require-all
+						(debug-mode)
+						(require-any
+							(subpath "/usr/local/lib")
+							(subpath "/usr/appleinternal/lib")
+							(subpath "/AppleInternal")))
+					(require-all
+						(debug-mode)
+						(require-any
+							(subpath "/AppleInternal")
+							(subpath "/usr/local/lib")))
+					(require-all
+						(subpath-prefix "${FRONT_USER_HOME}/Library/NanoTimeKit/FaceSupport")
+						(require-any
+							(entitlement-load 300)
+							(entitlement-load 293)))))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(literal "/private/var/containers/Data/System/")
+		(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$"))
+	(require-all
+		(extension com.apple.logd.read-only)
+		(require-any
+			(require-any (subpath "/private/var/userdata/diagnostics")
+(subpath "/private/var/db/timesync"))
+			(subpath "/private/var/db/uuidtext")
+			(subpath "/private/var/db/diagnostics"))))
+(allow file-read-data
+	(require-any (literal-prefix "${HOME}/Library/CoreDuet/People")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-wal")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-journal"))
+	(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-shm")
+	(entitlement-load 130)
+	(require-all
+		(literal)
+		(require-not (extension com.apple.sandbox.executable)))
+	(require-all
+		(extension com.apple.sandbox.container)
+		(require-any
+			(require-any (literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/")
+(subpath-prefix "${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-only}")
+(literal-prefix "NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-only}"))
+			(subpath-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-write}")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+			(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-write}")
+			(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.sandbox.executable)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(require-all
+				(literal "/private/var/")
+				(require-not (regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/Library/Caches/Snapshots/?"))
+				(subpath-prefix "${FRONT_USER_HOME}")
+				(require-not (regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$")))
+			(require-all
+				(require-any (literal "/System/Library/Caches/apticket.der")
+(subpath "/System/Library/Caches/com.apple.factorydata")
+(subpath "/System/Library/Caches/com.apple.kernelcaches"))
+				(literal "/usr/standalone/firmware/apticket.der")
+				(require-any
+					(subpath "/usr/lib")
+					(subpath "/private/var/db/timezone")
+					(subpath "/Library/RegionFeatures")
+					(subpath "/usr/share")
+					(subpath "/System/Library")
+					(entitlement-load 382)
+					(entitlement-load 125)
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+					(entitlement-load 479)
+					(literal "/dev/null")
+					(literal "/dev/aes_0")
+					(literal "/dev/urandom")
+					(require-any (subpath-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+(subpath-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo"))
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+					(literal "/dev/dtracehelper")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+					(literal "/dev/zero")
+					(literal "/dev/random")
+					(subpath "/private/var/db/datadetectors/sys")
+					(require-all
+						(literal "/private/var/")
+						(extension com.apple.sandbox.application-group)
+						(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Shared/AppGroup/[UNSUPPORTED]+/.com.apple.")
+						(subpath-prefix "${HOME}")
+						(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/[.]com[.]apple[.]"))
+					(require-all
+						(extension com.apple.sandbox.container)
+						(require-any
+							(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/StoreKit/?")
+							(literal)
+							(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesArtwork")
+							(require-all
+								(literal "/private/var/")
+								(subpath-prefix "${FRONT_USER_HOME}")
+								(require-any
+									(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit$")
+									(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$")
+									(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+$")))))
+					(require-all
+						(literal "/private/var/")
+						(extension com.apple.sandbox.application-group)
+						(require-any
+							(require-all
+								(subpath-prefix "${HOME}")
+								(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+							(require-all
+								(literal "/private/var/PersonaVolumes/")
+								(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+					(require-all
+						(uid 0)
+						(literal "/private/etc/master.passwd"))
+					(require-all
+						(extension com.apple.sandbox.system-group)
+						(require-any
+							(require-all
+								(entitlement-load 141)
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+										(require-any
+											(entitlement-load 130)
+											(require-all
+												(literal "/private/var/containers/Shared/SystemGroup/")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))
+							(require-all
+								(entitlement-load 209)
+								(require-any
+									(entitlement-load 130)
+									(require-all
+										(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+										(require-any
+											(entitlement-load 130)
+											(require-all
+												(literal "/private/var/containers/Shared/SystemGroup/")
+												(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+					(require-all
+						(vnode-type BLOCK-DEVICE)
+						(vnode-type CHARACTER-DEVICE)
+						(require-any
+							(subpath "/Developer")
+							(subpath "/System/Library/PrivateFrameworks")
+							(literal "/private/etc/passwd")
+							(require-any (literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.bin")
+(literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.plist"))
+							(require-any (literal "/private/etc/group")
+(literal "/private/etc/services"))
+							(literal "/")
+							(subpath "/System/Library/Frameworks")
+							(literal "/private/etc/protocols")
+							(literal "/private/etc/hosts")
+							(literal "/private/etc/fstab")
+							(subpath "/System/Developer")
+							(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+							(require-all
+								(process-attribute is-apple-signed-executable)
+								(require-any
+									(require-any (subpath "/usr/libexec")
+(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist"))
+									(require-any (literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationSetAsideDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist"))))
+							(require-all
+								(debug-mode)
+								(require-any
+									(subpath "/usr/local/lib")
+									(subpath "/usr/appleinternal/lib")
+									(subpath "/AppleInternal")))
+							(require-all
+								(debug-mode)
+								(require-any
+									(subpath "/AppleInternal")
+									(subpath "/usr/local/lib")))
+							(require-all
+								(subpath-prefix "${FRONT_USER_HOME}/Library/NanoTimeKit/FaceSupport")
+								(require-any
+									(entitlement-load 300)
+									(entitlement-load 293)))))))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(literal "/private/var/containers/Data/System/")
+		(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$"))
+	(require-all
+		(extension com.apple.logd.read-only)
+		(require-any
+			(require-any (subpath "/private/var/userdata/diagnostics")
+(subpath "/private/var/db/timesync"))
+			(subpath "/private/var/db/uuidtext")
+			(subpath "/private/var/db/diagnostics"))))
+(allow file-read-metadata
+	(vnode-type SYMLINK)
+	(literal-prefix "${HOME}")
+	(literal-prefix "${HOME}/Library/Caches/powerlog.launchd")
+	(literal-prefix "${HOME}/Library/Preferences")
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-write)
+	(literal "/private/var/run/syslog")
+	(require-all
+		(extension com.apple.sandbox.container)
+		(literal "/private/var/")
+		(require-any
+			(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesMetadata.plist")
+			(require-all
+				(subpath-prefix "${FRONT_USER_HOME}")
+				(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$"))))
+	(require-all
+		(vnode-type DIRECTORY)
+		(process-attribute is-apple-signed-executable))
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal-prefix "${HOME}/Library/Preferences")
+			(literal-prefix "${HOME}"))))
+(allow file-test-existence
+	(process-attribute is-apple-signed-executable)
+	(literal "/private/etc/passwd")
+	(require-any (literal "/private/etc/group")
+(literal "/private/etc/services"))
+	(extension-path-ancestor 0)
+	(literal "/private/etc/protocols")
+	(literal "/private/etc/hosts")
+	(literal "/private/etc/fstab")
+	(require-any (literal "/sbin/mount")
+(literal "/sbin/launchd"))
+	(require-all
+		(extension com.apple.sandbox.container)
+		(require-any
+			(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/StoreKit/?")
+			(literal)
+			(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesMetadata.plist")
+			(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/iTunesArtwork")
+			(require-all
+				(literal "/private/var/")
+				(require-any
+					(subpath "/usr/lib")
+					(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+					(literal "/dev/random")
+					(literal "/")
+					(subpath "/System")
+					(literal "/private/var/Managed Preferences/mobile/com.apple.webcontentfilter.plist")
+					(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+					(require-all
+						(extension com.apple.sandbox.application-group)
+						(require-any
+							(literal "/dev/urandom")
+							(require-all
+								(subpath-prefix "${HOME}")
+								(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+							(require-all
+								(literal "/private/var/PersonaVolumes/")
+								(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+					(require-all
+						(require-any (literal "/private/var/Managed Preferences/mobile/")
+(literal-prefix "${HOME}/Media/Recordings/")
+(literal-prefix "${HOME}/Library/Recordings/")
+(literal-prefix "${HOME}/Library/SMS/")
+(literal-prefix "${HOME}/Library/SpringBoard/PushStore/")
+(literal-prefix "${HOME}/Library/SpringBoard/ApplicationShortcuts/")
+(literal-prefix "${HOME}/Library/OnDemandResources/Manifests/")
+(literal-prefix "${HOME}/Library/CallServices/Ringtones/")
+(literal-prefix "${HOME}/Library/Caches/BridgeIconCache/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.bird/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.CloudDocsUI.CloudSharing/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/containers/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/unprotected/containers/"))
+						(literal-prefix "${HOME}/Library/Mobile Documents/"))
+					(require-all
+						(subpath-prefix "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesMetadata[.]plist$")
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/StoreKit$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/StoreKit$")
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/iTunesArtwork$")
+							(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+$")))))))
+	(require-all
+		(literal "/private/var/")
+		(require-any
+			(subpath "/usr/lib")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/dev/random")
+			(literal "/")
+			(subpath "/System")
+			(literal "/private/var/Managed Preferences/mobile/com.apple.webcontentfilter.plist")
+			(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+			(require-all
+				(extension com.apple.sandbox.application-group)
+				(require-any
+					(literal "/dev/urandom")
+					(require-all
+						(subpath-prefix "${HOME}")
+						(regex #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/mobile/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/euser[0-9]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/[-0-9A-F]+/Containers/Shared/AppGroup/[^/]+$" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/Users/[^/]+/Containers/Shared/AppGroup/[^/]+$"))
+					(require-all
+						(literal "/private/var/PersonaVolumes/")
+						(regex #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+/" #"^/private/var/PersonaVolumes/[^/]+/Containers/Shared/AppGroup/[^/]+$"))))
+			(require-all
+				(require-any (literal "/private/var/Managed Preferences/mobile/")
+(literal-prefix "${HOME}/Media/Recordings/")
+(literal-prefix "${HOME}/Library/Recordings/")
+(literal-prefix "${HOME}/Library/SMS/")
+(literal-prefix "${HOME}/Library/SpringBoard/PushStore/")
+(literal-prefix "${HOME}/Library/SpringBoard/ApplicationShortcuts/")
+(literal-prefix "${HOME}/Library/OnDemandResources/Manifests/")
+(literal-prefix "${HOME}/Library/CallServices/Ringtones/")
+(literal-prefix "${HOME}/Library/Caches/BridgeIconCache/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.bird/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.CloudDocsUI.CloudSharing/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/containers/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/unprotected/containers/"))
+				(literal-prefix "${HOME}/Library/Mobile Documents/"))))
+	(require-all
+		(require-any (literal "/bin/")
+(literal "/sbin/")
+(literal "/usr/bin/")
+(literal "/usr/share/terminfo")
+(literal "/private/etc/"))
+		(require-any
+			(subpath "/usr/lib")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/dev/random")
+			(literal "/")
+			(subpath "/System")
+			(literal "/private/var/Managed Preferences/mobile/com.apple.webcontentfilter.plist")
+			(literal "/dev/urandom")
+			(literal "/private/var/Managed Preferences/mobile/com.apple.SystemConfiguration.plist")
+			(require-all
+				(require-any (literal "/private/var/Managed Preferences/mobile/")
+(literal-prefix "${HOME}/Media/Recordings/")
+(literal-prefix "${HOME}/Library/Recordings/")
+(literal-prefix "${HOME}/Library/SMS/")
+(literal-prefix "${HOME}/Library/SpringBoard/PushStore/")
+(literal-prefix "${HOME}/Library/SpringBoard/ApplicationShortcuts/")
+(literal-prefix "${HOME}/Library/OnDemandResources/Manifests/")
+(literal-prefix "${HOME}/Library/CallServices/Ringtones/")
+(literal-prefix "${HOME}/Library/Caches/BridgeIconCache/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.bird/")
+(literal-prefix "${HOME}/Library/Caches/CloudKit/com.apple.CloudDocsUI.CloudSharing/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/containers/")
+(literal-prefix "${HOME}/Library/Application Support/CloudDocs/session/unprotected/containers/"))
+				(literal-prefix "${HOME}/Library/Mobile Documents/")))))
+(allow file-write*
+	(subpath-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-write}")
+	(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-write}")
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-write))
+(allow file-write-data
+	(literal "/dev/aes_0")
+	(require-all
+		(literal "/private/var/")
+		(extension com.apple.sandbox.container)
+		(require-not (regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/Library/Caches/Snapshots/?"))
+		(require-any
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(require-all
+				(subpath-prefix "${FRONT_USER_HOME}")
+				(require-not (regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/Library/Caches/Snapshots$")))))
+	(require-all
+		(require-not (literal "/dev/urandom"))
+		(require-not (literal "/dev/random"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/dtracehelper")
+			(literal "/dev/zero"))))
+(allow file-write-xattr
+	(entitlement-load 130)
+	(require-all
+		(xattr "com.apple.metadata:com_apple_backup_excludeItem")
+		(require-any
+			(require-all
+				(extension com.apple.sandbox.system-container)
+				(entitlement-load 125))
+			(require-all
+				(extension com.apple.sandbox.system-group)
+				(require-any
+					(require-all
+						(entitlement-load 141)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(literal "/private/var/containers/Shared/SystemGroup/")
+								(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))
+					(require-all
+						(entitlement-load 209)
+						(require-any
+							(entitlement-load 130)
+							(require-all
+								(literal "/private/var/containers/Shared/SystemGroup/")
+								(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+	(require-all
+		(literal "/private/var/containers/Data/System/")
+		(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$")))
+(allow fs-quota*)
+(allow fs-quota-get)
+(allow fs-quota-on)
+(allow fs-quota-off)
+(allow fs-quota-set*)
+(allow fs-quota-set-limits)
+(allow fs-quota-set-usage)
+(allow fs-quota-stat)
+(allow fs-quota-sync)
+(allow fs-snapshot-mount)
+(allow iokit-get-properties)
+(allow iokit-open-service)
+(allow lsopen)
+(allow mach-bootstrap)
+(allow mach-cross-domain-lookup)
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-lookup
+	(global-name "PurpleSystemEventPort")
+	(global-name "com.apple.appleneuralengine")
+	(require-all
+		(local-name-regex #".+")
+		(extension com.apple.security.exception.mach-lookup.local-name))
+	(require-all
+		(extension com.apple.security.exception.mach-lookup.global-name)
+		(global-name-regex #".+"))
+	(require-all
+		(xpc-service-name-regex #".+")
+		(require-any
+			(global-name "com.apple.managedconfiguration.profiled.public")
+			(require-all
+				(global-name "com.apple.coreduetd.people")
+				(require-any
+					(entitlement-load 382)
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(global-name "com.apple.mobile.usermanagerd.xpc")
+							(global-name "com.apple.SharedWebCredentials")
+							(global-name "com.apple.datamigrator")
+							(global-name "com.apple.Honeybee.event-notify")))))
+			(require-all
+				(global-name "com.apple.system.notification_center")
+				(require-any
+					(global-name "com.apple.system.logger")
+					(global-name "com.apple.mobilegestalt.xpc")
+					(global-name "com.apple.cfprefsd.daemon")
+					(global-name "com.apple.cfprefsd.agent")
+					(global-name "com.apple.containermanagerd")
+					(local-name "com.apple.cfprefsd.agent")
+					(global-name "com.apple.hangtracerd")
+					(global-name "com.apple.diagnosticd")
+					(require-any (global-name "com.apple.lsd")
+(global-name "com.apple.lsd.icons")
+(global-name "com.apple.coreservices.lsuseractivitymanager.xpc"))
+					(global-name "com.apple.duetknowledged.activity")
+					(global-name "com.apple.runningboard")
+					(global-name "com.apple.system.libinfo.muser")
+					(global-name "com.apple.appsupport.cplogd")
+					(global-name "com.apple.aggregated")
+					(global-name "com.apple.analyticsd")
+					(global-name "com.apple.ctkd.token-client")
+					(global-name "com.apple.CoreAuthentication.daemon")
+					(global-name "com.apple.lsd.mapdb")
+					(global-name "com.apple.distributed_notifications@1v3")
+					(global-name "com.apple.lsd.open")
+					(require-all
+						(process-attribute is-apple-signed-executable)
+						(require-any
+							(global-name "com.apple.mobile.usermanagerd.xpc")
+							(global-name "com.apple.SharedWebCredentials")
+							(global-name "com.apple.datamigrator")
+							(global-name "com.apple.Honeybee.event-notify")))
+					(require-all
+						(global-name "com.apple.osanalytics.osanalyticshelper")
+						(process-attribute is-apple-signed-executable))
+					(require-all
+						(global-name "com.apple.logd.events")
+						(entitlement-load 5627))
+					(require-all
+						(global-name "com.apple.logd")
+						(entitlement-load 5627)))))))
+(allow necp-client-open)
+(allow nvram*)
+(allow nvram-delete)
+(allow nvram-get)
+(allow nvram-set)
+(allow process-info-codesignature)
+(allow socket-option*)
+(allow socket-option-set)
+(allow syscall*)
+(allow syscall-mach)
+(allow sysctl*)
+(allow system-fsctl)
+(allow system-memorystatus-control)
+(allow system-necp-client-action)
+(allow system-nfssvc)
+(allow system-reboot)

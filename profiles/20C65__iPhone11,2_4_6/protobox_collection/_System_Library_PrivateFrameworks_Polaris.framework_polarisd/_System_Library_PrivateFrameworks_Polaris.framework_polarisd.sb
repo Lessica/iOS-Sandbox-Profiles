@@ -1,0 +1,45 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "IOGPUDeviceUserClient"))
+		(require-not (iokit-user-client-class "NBCoreUserClient"))
+		(require-not (iokit-user-client-class "RootDomainUserClient"))
+		(require-not (iokit-user-client-class "IOSurfaceRootUserClient"))
+		(require-any (iokit-user-client-class "AppleEmbeddedNebulaUserClient")
+(iokit-user-client-class "AppleEmbeddedNebulaDMAUserClient"))))
+(deny iokit-open-service
+	(require-all
+		(require-not (iokit-user-client-class "IOSurfaceRoot"))
+		(require-not (iokit-user-client-class "AppleParavirtGPU"))
+		(require-not (iokit-user-client-class "NBCoreService"))
+		(require-not (iokit-user-client-class "IOPMrootDomain"))
+		(require-any (iokit-user-client-class "AppleEmbeddedNebula")
+(iokit-user-client-class "AppleEmbeddedNebulaDMAUCInterface"))
+		(iokit-user-client-class "AGXAccelerator")))
+(deny iokit-set-properties)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-all (require-not (global-name "com.apple.polaris.graphstore"))
+(require-not (global-name "com.apple.polaris.systemgraph"))
+(require-not (global-name "com.apple.polaris.daemon_default")))
+		(require-not (global-name "com.apple.logd"))
+		(require-not (global-name "com.apple.tailspind"))
+		(require-not (global-name "com.apple.diagnosticpipeline.service"))
+		(global-name "com.apple.cfprefsd.daemon")))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | sys_close | unlink | chown | getpid | getuid | geteuid | access | getegid | sigprocmask | ioctl | munmap | mprotect | madvise | sys_fcntl | fsync | gettimeofday | writev | mkdir | pread | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | thread_selfcounts | getrlimit | mmap | lseek | ftruncate | sysctl | mlock | getattrlist | shm_open | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | issetugid | __pthread_sigmask | __disable_threadsignal | __semwait_signal | proc_info | stat64 | sys_fstat64 | lstat64 | getdirentries64 | statfs64 | fstatfs64 | getfsstat64 | bsdthread_create | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | open_nocancel | sys_close_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makeport | guarded_open_np | guarded_close_np | openat | openat_nocancel | fstatat64 | mkdirat | bsdthread_ctl | thread_selfusage | guarded_open_dprotected_np | guarded_pwrite_np | work_interval_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | os_fault_with_payload | objc_bp_assist_cfg_np | map_with_linking_np)))
+(deny (with send-signal UNSUPPORTED) syscall-mach)
+(deny system-fcntl
+	(require-all
+		(require-not (fcntl-command F_OFD_SETLK))
+		(require-not (fcntl-command F_OFD_GETLK))
+		(require-not (fcntl-command F_SETCONFINED))
+		(fcntl-command F_GETPROTECTIONCLASS)
+		(fcntl-command F_GETFD)
+		(fcntl-command F_GETCONFINED)))

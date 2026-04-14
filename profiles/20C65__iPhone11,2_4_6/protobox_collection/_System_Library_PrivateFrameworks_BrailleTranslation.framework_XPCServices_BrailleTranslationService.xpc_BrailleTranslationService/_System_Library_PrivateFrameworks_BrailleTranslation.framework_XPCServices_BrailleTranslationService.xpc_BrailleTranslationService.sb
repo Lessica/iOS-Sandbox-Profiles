@@ -1,0 +1,22 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.logd"))
+		(require-not (global-name "com.apple.diagnosticd"))
+		(global-name "com.apple.cfprefsd.daemon")))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | sys_close | wait4 | getpid | getuid | geteuid | access | sys_dup | pipe | getegid | sigaction | getgid | sigprocmask | ioctl | munmap | mprotect | madvise | sys_fcntl | socket | connect | gettimeofday | writev | sendto | pread | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | getrlimit | setrlimit | mmap | lseek | sysctl | getattrlist | getxattr | posix_spawn | shm_open | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | psynch_cvclrprepost | issetugid | __pthread_kill | __pthread_sigmask | __disable_threadsignal | proc_info | stat64 | sys_fstat64 | lstat64 | getdirentries64 | fstatfs64 | getfsstat64 | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | openat | fstatat64 | bsdthread_ctl | mach_eventlink_signal_wait_until | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | os_fault_with_payload | objc_bp_assist_cfg_np | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until)))
+(deny system-fcntl
+	(require-all
+		(require-not (fcntl-command F_RDADVISE))
+		(require-not (fcntl-command F_SETFD))))

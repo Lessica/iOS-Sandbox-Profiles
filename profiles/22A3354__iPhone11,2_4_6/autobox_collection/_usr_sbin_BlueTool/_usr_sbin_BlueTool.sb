@@ -1,0 +1,37 @@
+(version 1)
+(allow default)
+(deny file-ioctl
+	(require-all
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "t" 21)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "t" 119)))))
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "IOUserUserClient"))
+		(require-not (iokit-user-client-class "AppleConvergedIPCUserClient"))
+		(require-not (extension com.apple.app-sandbox.iokit-client))
+		(require-all (require-not (iokit-user-client-class "AppleBTHciUC"))
+(require-not (iokit-user-client-class "AppleBTMgmtUC"))
+(require-not (iokit-user-client-class "AppleBluetoothModuleUserClient")))
+		(require-any (iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.exception.iokit-user-client-class}")
+(iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.iokit-user-client-class}"))))
+(deny iokit-set-properties)
+(deny job-creation)
+(deny mach-issue-extension)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.osanalytics.osanalyticshelper"))
+		(require-not (extension com.apple.pluginkit.plugin-service))
+		(require-not (extension com.apple.webkit.extension.mach))
+		(require-not (extension com.apple.app-sandbox.mach))
+		(global-name "com.apple.mobilegestalt.xpc")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.diagnosticd")
+		(require-any
+			(debug-mode)
+			(global-name "com.apple.dt.testmanagerd.uiprocess"))))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny system-kas-info)
+(deny storage-class-map)

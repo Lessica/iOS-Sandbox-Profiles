@@ -1,0 +1,26 @@
+(version 1)
+(allow default)
+(deny iokit-open-user-client
+	(require-not (iokit-user-client-class "IOUSBDeviceInterfaceUserClient")))
+(deny iokit-open-service
+	(require-not (iokit-user-client-class "IOUSBDeviceInterface")))
+(deny iokit-set-properties
+	(require-not (iokit-user-client-class "IOUSBDeviceController"))
+	(require-all (require-not (iokit-property "USBDeviceCommand"))
+(require-not (iokit-property "USBDeviceCommandParameter"))))
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.trustd"))
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.cfprefsd.daemon.system")
+		(global-name "com.apple.cfprefsd.daemon")
+		(global-name "com.apple.aggregated")))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | sys_close | unlink | getpid | getuid | geteuid | recvfrom | accept | getpeername | access | getppid | sys_dup | getegid | sigaction | getgid | ioctl | readlink | munmap | mprotect | madvise | getgroups | sys_getdtablesize | sys_fcntl | select | fsync | socket | connect | getpriority | setsockopt | gettimeofday | getrusage | writev | sendto | mkdir | rmdir | pread | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | pathconf | getrlimit | setrlimit | mmap | lseek | sysctl | open_dprotected_np | getattrlist | shm_open | shm_unlink | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | psynch_rw_rdlock | psynch_rw_unlock | issetugid | __pthread_sigmask | __disable_threadsignal | proc_info | stat64 | sys_fstat64 | lstat64 | getdirentries64 | fstatfs64 | getfsstat64 | getauid | bsdthread_create | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | fsync_nocancel | sigsuspend_nocancel | writev_nocancel | pread_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | guarded_open_np | guarded_close_np | change_fdguard_np | openat | openat_nocancel | fstatat64 | bsdthread_ctl | mremap_encrypted | work_interval_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | terminate_with_payload | abort_with_payload | os_fault_with_payload | objc_bp_assist_cfg_np | shared_region_map_and_slide_2_np | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until)))

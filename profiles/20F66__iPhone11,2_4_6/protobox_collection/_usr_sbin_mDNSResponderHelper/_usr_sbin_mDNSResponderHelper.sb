@@ -1,0 +1,15 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-issue-extension)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | wait4 | getfsstat | getpid | getuid | geteuid | sys_dup | pipe | getegid | getgid | mprotect | madvise | sys_fcntl | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | pathconf | getrlimit | setrlimit | sysctl | getxattr | fsctl | posix_spawn | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | psynch_cvclrprepost | proc_info | getdirentries64 | fstatfs64 | getfsstat64 | read_nocancel | write_nocancel | open_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | getattrlistbulk | openat | fstatat | fstatat64 | sys_ulock_wait | sys_ulock_wake | abort_with_payload | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | machtrap_number_73 | MSC_mach_wait_until)))

@@ -1,0 +1,31 @@
+(version 1)
+(allow default)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-set-properties)
+(deny job-creation)
+(deny mach-issue-extension)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (extension com.apple.pluginkit.plugin-service))
+		(require-not (extension com.apple.webkit.extension.mach))
+		(require-not (extension com.apple.app-sandbox.mach))
+		(require-not (global-name "com.apple.logd"))
+		(require-any
+			(debug-mode)
+			(global-name "com.apple.dt.testmanagerd.uiprocess"))))
+(deny process-exec*
+	(require-all
+		(literal "/usr/local/bin/dastool")
+		(debug-mode))
+	(require-all
+		(require-not (literal "/usr/bin/awk"))
+		(require-all (require-not (literal "/usr/bin/env"))
+(require-not (literal "/usr/bin/fileproviderctl")))))
+(deny system-fsctl
+	(require-all
+		(fsctl-command-regex [UNSUPPORTED](_IO "J" 2))
+		(fsctl-command-regex [UNSUPPORTED](_IO "J" 32))))
+(deny system-kas-info)
+(deny storage-class-map)

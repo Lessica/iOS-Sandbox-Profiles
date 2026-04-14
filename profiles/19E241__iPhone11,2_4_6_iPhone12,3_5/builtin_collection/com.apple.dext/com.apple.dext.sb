@@ -1,0 +1,77 @@
+(version 1)
+(deny default)
+(allow file-map-executable
+	(require-any (subpath "/System/DriverKit/usr/lib")
+(subpath "/System/DriverKit/System/Library/dyld")
+(subpath "/System/DriverKit/System/Library/Frameworks")
+(subpath "/System/DriverKit/System/Library/PrivateFrameworks"))
+	(extension com.apple.sandbox.executable))
+(allow file-read*
+	(literal "/dev/null")
+	(require-any (literal "/usr/lib/dyld")
+(literal "/System")
+(subpath "/System/DriverKit")
+(literal "/System/Library"))
+	(extension com.apple.sandbox.executable)
+	(literal "/dev/urandom")
+	(literal "/")
+	(subpath "/private/var/db/timezone")
+	(literal "/dev/random")
+	(literal "/dev/dtracehelper")
+	(subpath "/System/Library/Frameworks")
+	(literal "/dev/zero")
+	(require-all
+		(literal "/private/var/cores/")
+		(vnode-type REGULAR-FILE)))
+(allow file-read-metadata
+	(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+	(literal "/private/etc/localtime"))
+(allow file-test-existence
+	(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+	(require-any (literal "/usr/lib/dyld")
+(literal "/System")
+(subpath "/System/DriverKit")
+(literal "/System/Library"))
+	(literal "/dev/urandom")
+	(literal "/private/etc/localtime")
+	(subpath "/private/var/db/timezone")
+	(literal "/")
+	(subpath "/System/Library/Frameworks")
+	(literal "/dev/random")
+	(subpath "/private/var/cores")
+	(extension com.apple.sandbox.executable))
+(allow file-write-create
+	(require-all
+		(literal "/private/var/cores")
+		(require-not (vnode-type DIRECTORY)))
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(literal "/private/var/cores/")))
+(allow file-write-data
+	(literal "/dev/dtracehelper")
+	(literal "/dev/null")
+	(literal "/dev/zero"))
+(allow iokit-open-user-client
+	(iokit-user-client-class "IOUserServer"))
+(allow iokit-open-service
+	(iokit-user-client-class "IOPlatformExpert")
+	(iokit-user-client-class "IOPlatformExpertDevice"))
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow necp-client-open)
+(allow syscall-mach
+	(syscall-number-bitmask-regex exit | read | write | open | sys_close | getpid | getuid | geteuid | access | getppid | sigprocmask | ioctl | munmap | mprotect | madvise | getgroups | getpgrp | sys_fcntl | gettimeofday | pread | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | pathconf | getrlimit | mmap | lseek | sysctl | getattrlist | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvsignal | psynch_cvwait | psynch_rw_unlock | psynch_cvclrprepost | process_policy | issetugid | __pthread_kill | __pthread_sigmask | __disable_threadsignal | __semwait_signal | proc_info | stat64 | sys_fstat64 | lstat64 | statfs64 | getauid | getaudit_addr | bsdthread_create | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | openat | bsdthread_ctl | csrctl | work_interval_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | kqueue_workloop_ctl | log_data | shared_region_map_and_slide_2_np | sys_ulock_wait2))
+(allow sysctl*
+	(machtrap-number-bitmask-regex MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC_thread_self_trap | MSC_thread_self_trap | MSC_thread_self_trap | MSC_mach_reply_port | MSC_semaphore_signal_trap | MSC_mach_generate_activity_id | MSC__kernelrpc_mach_port_guard_trap | machtrap_number_75 | MSC_mach_wait_until | machtrap_number_97))
+(allow sysctl-write)
+(allow system-fsctl
+	(fcntl-command F_CHECK_LV)
+	(fcntl-command F_ADDFILESIGS_RETURN)
+	(fcntl-command F_GETPATH))
+(allow system-necp-client-action)
+(allow system-nfssvc)
+(allow system-reboot)

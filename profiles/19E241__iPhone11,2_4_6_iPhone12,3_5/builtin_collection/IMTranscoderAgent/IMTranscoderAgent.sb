@@ -1,0 +1,992 @@
+(version 1)
+(deny default)
+(allow darwin-notification-post)
+(allow dynamic-code-generation)
+(allow file-clone)
+(allow file-issue-extension
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+	(entitlement-load 125)
+	(require-all
+		(extension-class "com.apple.app-sandbox.read-write")
+		(require-any
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(extension com.apple.security.exception.files.home-relative-path.read-only)
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.quicklook.readonly)
+					(extension com.apple.security.exception.files.home-relative-path.read-only)
+					(extension com.apple.app-sandbox.read)
+					(extension com.apple.app-sandbox.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)
+					(extension com.apple.sharing.airdrop.readonly)))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read-write")
+				(require-any
+					(extension com.apple.app-sandbox.read-write)
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)))))
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(extension com.apple.security.exception.files.home-relative-path.read-only)
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.quicklook.readonly)
+					(extension com.apple.security.exception.files.home-relative-path.read-only)
+					(extension com.apple.app-sandbox.read)
+					(extension com.apple.app-sandbox.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)
+					(extension com.apple.sharing.airdrop.readonly)))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read-write")
+				(require-any
+					(extension com.apple.app-sandbox.read-write)
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)))))
+	(require-all
+		(extension-class "com.apple.mediaserverd.read-write")
+		(require-any
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)))
+	(require-all
+		(extension-class "com.apple.quicklook.readonly")
+		(require-any
+			(extension com.apple.quicklook.readonly)
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.sharing.airdrop.readonly)))
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(extension com.apple.quicklook.readonly)
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.sharing.airdrop.readonly)))
+	(require-all
+		(extension-class "com.apple.sharing.airdrop.readonly")
+		(require-any
+			(extension com.apple.quicklook.readonly)
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.sharing.airdrop.readonly)))
+	(require-all
+		(extension-class "com.apple.aned.read-only")
+		(require-any
+			(extension com.apple.quicklook.readonly)
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.sharing.airdrop.readonly)))
+	(require-all
+		(extension-class "com.apple.mediaserverd.read")
+		(require-any
+			(extension com.apple.quicklook.readonly)
+			(extension com.apple.security.exception.files.home-relative-path.read-only)
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.app-sandbox.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-only)
+			(extension com.apple.security.exception.files.home-relative-path.read-write)
+			(extension com.apple.security.exception.files.absolute-path.read-write)
+			(extension com.apple.sharing.airdrop.readonly)))
+	(require-all
+		(extension com.apple.sandbox.executable)
+		(require-not (literal))
+		(extension-class "com.apple.app-sandbox.read"))
+	(require-all
+		(require-all (require-not (literal "/System/Library/Caches/apticket.der"))
+(require-not (subpath "/System/Library/Caches/com.apple.factorydata"))
+(require-not (subpath "/System/Library/Caches/com.apple.kernelcaches")))
+		(require-not (literal "/usr/standalone/firmware/apticket.der"))
+		(require-any
+			(entitlement-load 120)
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(require-any
+					(subpath-prefix "${HOME}/Media")
+					(subpath "/System/Library")
+					(extension com.apple.security.exception.files.home-relative-path.read-only)
+					(extension com.apple.security.exception.files.absolute-path.read-only)
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)
+					(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+					(extension-class "com.apple.mediaserverd.read-write")
+					(extension-class "com.apple.mediaserverd.read")
+					(subpath-prefix "${HOME}/Library/SMS/Attachments")
+					(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(require-any
+					(subpath "/Library/RegionFeatures")
+					(subpath "/System/Library")
+					(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+					(extension-class "com.apple.mediaserverd.read")
+					(require-all
+						(extension-class "com.apple.mediaserverd.read-write")
+						(extension com.apple.tcc.kTCCServicePhotos))
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))))
+			(require-all
+				(extension-class "com.apple.mediaserverd.read-write")
+				(require-any
+					(extension com.apple.security.exception.files.home-relative-path.read-write)
+					(extension com.apple.security.exception.files.absolute-path.read-write)
+					(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+					(extension-class "com.apple.mediaserverd.read-write")
+					(extension-class "com.apple.mediaserverd.read")
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read-write")
+				(require-any
+					(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+					(extension-class "com.apple.mediaserverd.read")
+					(require-all
+						(extension-class "com.apple.mediaserverd.read-write")
+						(extension com.apple.tcc.kTCCServicePhotos))
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))
+					(require-all
+						(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+						(require-any
+							(extension-class "com.apple.app-sandbox.read-write")
+							(extension-class "com.apple.app-sandbox.read")))))
+			(require-all
+				(extension com.apple.sandbox.system-group)
+				(require-any
+					(require-all
+						(entitlement-load 136)
+						(require-any
+							(entitlement-load 125)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 125)
+									(require-all
+										(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+										(require-any
+											(extension-class "com.apple.mediaserverd.read-write")
+											(extension-class "com.apple.nsurlsessiond.readonly")
+											(extension-class "com.apple.sharing.airdrop.readonly")
+											(extension-class "com.apple.aned.read-only")
+											(extension-class "com.apple.app-sandbox.read-write")
+											(extension-class "com.apple.app-sandbox.read")))
+									(require-all
+										(extension-class "com.apple.mediaserverd.read")
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))
+									(require-all
+										(extension-class "com.apple.app-sandbox.read")
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))
+					(require-all
+						(entitlement-load 204)
+						(require-any
+							(entitlement-load 125)
+							(require-all
+								(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+								(require-any
+									(entitlement-load 125)
+									(require-all
+										(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+										(require-any
+											(extension-class "com.apple.mediaserverd.read-write")
+											(extension-class "com.apple.nsurlsessiond.readonly")
+											(extension-class "com.apple.sharing.airdrop.readonly")
+											(extension-class "com.apple.aned.read-only")
+											(extension-class "com.apple.app-sandbox.read-write")
+											(extension-class "com.apple.app-sandbox.read")))
+									(require-all
+										(extension-class "com.apple.mediaserverd.read")
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))
+									(require-all
+										(extension-class "com.apple.app-sandbox.read")
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read-write")
+				(extension com.apple.fileprovider.read-write))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(extension com.apple.fileprovider.read-write))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(require-any
+			(require-all
+				(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/")
+				(require-any
+					(extension-class "com.apple.mediaserverd.read-write")
+					(extension-class "com.apple.nsurlsessiond.readonly")
+					(extension-class "com.apple.sharing.airdrop.readonly")
+					(extension-class "com.apple.aned.read-only")
+					(extension-class "com.apple.app-sandbox.read-write")
+					(extension-class "com.apple.app-sandbox.read")))
+			(require-all
+				(extension-class "com.apple.mediaserverd.read")
+				(literal "/private/var/containers/Data/System/")
+				(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$"))
+			(require-all
+				(extension-class "com.apple.app-sandbox.read")
+				(literal "/private/var/containers/Data/System/")
+				(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$")))))
+(allow file-read*
+	(subpath "/private/var/preferences/Logging")
+	(require-any (literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/")
+(subpath-prefix "${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-only}")
+(literal-prefix "NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-only}"))
+	(subpath-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-write}")
+	(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+	(extension com.apple.sharing.airdrop.readonly)
+	(subpath-prefix "${FRONT_USER_HOME}/XcodeBuiltProducts")
+	(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-write}")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+	(extension com.apple.quicklook.readonly)
+	(extension com.apple.security.exception.files.home-relative-path.read-only)
+	(extension com.apple.app-sandbox.read)
+	(extension com.apple.app-sandbox.read-write)
+	(extension com.apple.sandbox.executable)
+	(extension com.apple.security.exception.files.absolute-path.read-only)
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-write)
+	(entitlement-load 125)
+	(require-all
+		(require-all (require-not (literal "/System/Library/Caches/apticket.der"))
+(require-not (subpath "/System/Library/Caches/com.apple.factorydata"))
+(require-not (subpath "/System/Library/Caches/com.apple.kernelcaches")))
+		(require-not (literal "/usr/standalone/firmware/apticket.der"))
+		(require-any
+			(subpath-prefix "${HOME}/Library/Fonts")
+			(literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/EffectiveUserSettings.plist")
+			(subpath "/usr/lib")
+			(subpath "/private/var/db/timezone")
+			(subpath "/Library/RegionFeatures")
+			(subpath-prefix "${HOME}/Library/SMS/Attachments")
+			(literal-prefix "${HOME}/Library/Caches/Checkpoint.plist")
+			(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+			(subpath-prefix "${HOME}/Library/Caches/com.apple.avatar")
+			(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+			(subpath "/usr/share")
+			(subpath-prefix "${HOME}/Media")
+			(subpath "/System/Library")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/EffectiveUserSettings.plist")
+			(extension com.apple.im.transcode)
+			(require-all
+				(require-all (require-not (literal "/usr/sbin/fairplayd"))
+(require-not (subpath-prefix "${HOME}/Library/FairPlay")))
+				(require-any
+					(literal "/dev/null")
+					(literal "/dev/aes_0")
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.icloud.findmydevice.managed/Library")
+					(literal "/dev/urandom")
+					(require-any (subpath-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/PublicInfo")
+(subpath-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/PublicInfo"))
+					(subpath "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/PublicInfo")
+					(literal "/dev/dtracehelper")
+					(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+					(literal "/dev/zero")
+					(literal "/dev/random")
+					(subpath "/private/var/db/datadetectors/sys")
+					(entitlement-load 474)
+					(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+					(subpath-prefix "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+					(subpath-prefix "${FRONT_USER_HOME}/Library/Caches/GeoServices")
+					(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+					(subpath-prefix "${FRONT_USER_HOME}/Library/Carrier Bundles/Overlay")
+					(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+					(entitlement-load 120)
+					(require-all
+						(literal "/private/var/")
+						(require-any
+							(require-all
+								(subpath-prefix "${FRONT_USER_HOME}")
+								(require-any
+									(regex #"^/private/var/mobile/Library/Carrier Bundles/[.]png$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]png$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*[.]png$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*[.]png$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*[.]png$")
+									(regex #"^/private/var/mobile/Library/Carrier Bundles//carrier[.]plist$" #"^/private/var/mobile/Library/Carrier Bundles/.+/carrier[.]plist$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*/carrier[.]plist$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*/carrier[.]plist$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*/carrier[.]plist$")))
+							(require-all
+								(require-not (regex #"^/private/var/mobile/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/euser[0-9]+/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/[-0-9A-F]+/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/Users/[^/]+/Library/Caches/GeoServices/tguid[.]bin$"))
+								(require-any
+									(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.carrier.plist")
+									(subpath "/private/var/containers/Data/System/com.apple.geod")))))
+					(require-all
+						(vnode-type REGULAR-FILE)
+						(require-any
+							(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.MobileSMS")
+							(require-all
+								(vnode-type REGULAR-FILE)
+								(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent"))
+							(require-all
+								(vnode-type DIRECTORY)
+								(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent"))))
+					(require-all
+						(vnode-type DIRECTORY)
+						(require-any
+							(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.MobileSMS")
+							(require-all
+								(vnode-type REGULAR-FILE)
+								(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent"))
+							(require-all
+								(vnode-type DIRECTORY)
+								(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent"))))
+					(require-all
+						(extension com.apple.assets.read)
+						(require-any
+							(subpath "/private/var/MobileAsset")
+							(subpath-prefix "${HOME}/Library/Assets")))
+					(require-all
+						(literal "/private/var/")
+						(subpath-prefix "${FRONT_USER_HOME}")
+						(require-any
+							(regex #"^/private/var/mobile/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices$" #"^/private/var/mobile/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices/" #"^/private/var/euser[0-9]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices$" #"^/private/var/euser[0-9]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices/" #"^/private/var/[-0-9A-F]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices$" #"^/private/var/[-0-9A-F]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices/" #"^/private/var/Users/[^/]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices$" #"^/private/var/Users/[^/]+/Library/DeviceRegistry/[-0-9A-Z]+/GeoServices/")
+							(regex #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle$" #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle/Info[.]plist$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle/Info[.]plist$" #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle/[.]lproj/" #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle/[.]lproj$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle/[.]lproj/" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle/[.]lproj$" #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle/[^/]+[.]lproj/" #"^/private/var/mobile/Library/Carrier Bundles/[.]bundle/[^/]+[.]lproj$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle/[^/]+[.]lproj/" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]bundle/[^/]+[.]lproj$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*[.]bundle$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*[.]bundle/Info[.]plist$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj/" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*[.]bundle$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*[.]bundle/Info[.]plist$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj/" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*[.]bundle$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*[.]bundle/Info[.]plist$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj/" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/((.*[.]bundle/|[.]bundle/[^/]+)|.+[.]bundle/[^/]+)[.]lproj$")
+							(regex #"^/private/var/mobile/Library/Carrier Bundles//carrier[.]plist$" #"^/private/var/mobile/Library/Carrier Bundles/.+/carrier[.]plist$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*/carrier[.]plist$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*/carrier[.]plist$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*/carrier[.]plist$")
+							(regex #"^/private/var/mobile/Library/Carrier Bundles/[.]png$" #"^/private/var/mobile/Library/Carrier Bundles/.+[.]png$" #"^/private/var/euser[0-9]+/Library/Carrier Bundles/.*[.]png$" #"^/private/var/[-0-9A-F]+/Library/Carrier Bundles/.*[.]png$" #"^/private/var/Users/[^/]+/Library/Carrier Bundles/.*[.]png$")))
+					(require-all
+						(literal "/System/Library/Carrier Bundles/")
+						(require-any
+							(regex #"^/System/Library/Carrier Bundles//carrier[.]plist$" #"^/System/Library/Carrier Bundles/.+/carrier[.]plist$")
+							(regex #"^/System/Library/Carrier Bundles/[.]png$" #"^/System/Library/Carrier Bundles/.+[.]png$")))
+					(require-all
+						(entitlement-load 377)
+						(require-any
+							(require-any (literal-prefix "${HOME}/Library/CoreDuet/People")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-wal")
+(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-journal"))
+							(literal-prefix "${HOME}/Library/CoreDuet/People/interactionC.db-shm")))
+					(require-all
+						(uid 0)
+						(literal "/private/etc/master.passwd"))
+					(require-all
+						(extension com.apple.sandbox.system-group)
+						(require-any
+							(require-all
+								(entitlement-load 136)
+								(require-any
+									(entitlement-load 125)
+									(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")))
+							(require-all
+								(entitlement-load 204)
+								(require-any
+									(entitlement-load 125)
+									(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")))))
+					(require-all
+						(extension com.apple.sandbox.system-group)
+						(require-any
+							(require-all
+								(entitlement-load 136)
+								(require-any
+									(entitlement-load 125)
+									(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))
+							(require-all
+								(entitlement-load 204)
+								(require-any
+									(entitlement-load 125)
+									(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+									(require-all
+										(literal "/private/var/containers/Shared/SystemGroup/")
+										(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))
+					(require-all
+						(vnode-type BLOCK-DEVICE)
+						(vnode-type CHARACTER-DEVICE)
+						(require-any
+							(literal "/private/etc/group")
+							(subpath "/System/Library/Frameworks")
+							(literal "/private/etc/protocols")
+							(literal "/private/etc/hosts")
+							(literal "/")
+							(literal "/private/etc/fstab")
+							(subpath "/System/Developer")
+							(subpath "/private/var/MobileAsset/PreinstalledAssetsV2/InstallWithOs")
+							(subpath "/Developer")
+							(subpath "/System/Library/PrivateFrameworks")
+							(literal "/private/etc/passwd")
+							(require-any (literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.bin")
+(literal-prefix "${FRONT_USER_HOME}/Library/Application Support/com.apple.palette.green.plist"))
+							(literal "/private/etc/services")
+							(require-all
+								(process-attribute is-apple-signed-executable)
+								(require-any
+									(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist")
+									(subpath "/usr/libexec")
+									(require-any (literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/ConfigurationProfiles/CloudConfigurationSetAsideDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationDetails.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/UserConfigurationProfiles/CloudConfigurationSetAsideDetails.plist"))
+									(require-all
+										(subpath "/usr/local/libexec")
+										(debug-mode))))
+							(require-all
+								(debug-mode)
+								(require-any
+									(subpath "/usr/appleinternal/lib")
+									(subpath "/AppleInternal")
+									(subpath "/usr/local/lib")))
+							(require-all
+								(debug-mode)
+								(require-any
+									(subpath "/AppleInternal")
+									(subpath "/usr/local/lib")))
+							(require-all
+								(subpath-prefix "${FRONT_USER_HOME}/Library/NanoTimeKit/FaceSupport")
+								(require-any
+									(entitlement-load 288)
+									(entitlement-load 295)))))))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(require-any
+			(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/")
+			(require-all
+				(literal "/private/var/containers/Data/System/")
+				(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$"))))
+	(require-all
+		(extension com.apple.logd.read-only)
+		(require-any
+			(subpath "/private/var/db/diagnostics")
+			(require-any (subpath "/private/var/userdata/diagnostics")
+(subpath "/private/var/db/timesync"))
+			(subpath "/private/var/db/uuidtext"))))
+(allow file-read-data
+	(require-all
+		(literal)
+		(require-not (extension com.apple.sandbox.executable))))
+(allow file-read-metadata
+	(vnode-type SYMLINK)
+	(entitlement-load 120)
+	(subpath-prefix "${FRONT_USER_HOME}/Library/Carrier Bundles")
+	(entitlement-load 125)
+	(literal-prefix "${HOME}/Library/PPTDevice")
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+	(literal-prefix "${HOME}")
+	(literal-prefix "${HOME}/Library/Caches")
+	(literal-prefix "${HOME}/Library/Caches/powerlog.launchd")
+	(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+	(literal-prefix "${HOME}/Library/Preferences")
+	(literal "/private/var/run/syslog")
+	(extension com.apple.quicklook.readonly)
+	(extension com.apple.security.exception.files.home-relative-path.read-only)
+	(extension com.apple.app-sandbox.read)
+	(extension com.apple.app-sandbox.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-only)
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-write)
+	(extension com.apple.sharing.airdrop.readonly)
+	(vnode-type DIRECTORY)
+	(require-all
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/")
+		(extension com.apple.sandbox.system-container))
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(vnode-type DIRECTORY)
+			(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry")
+			(require-all
+				(literal "/private/var/")
+				(regex #"^/private/var/mobile/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/euser[0-9]+/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/[-0-9A-F]+/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/Users/[^/]+/Library/DeviceRegistry/[-0-9A-Z]+$")
+				(subpath-prefix "${FRONT_USER_HOME}"))))
+	(require-all
+		(extension com.apple.sandbox.system-group)
+		(require-any
+			(require-all
+				(entitlement-load 136)
+				(require-any
+					(entitlement-load 125)
+					(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")))
+			(require-all
+				(entitlement-load 204)
+				(require-any
+					(entitlement-load 125)
+					(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")))))
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(literal-prefix "${HOME}/Library/Preferences")
+			(literal-prefix "${HOME}"))))
+(allow file-test-existence)
+(allow file-write*
+	(subpath-prefix "${HOME}/Library/SMS/Attachments")
+	(subpath-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/${ENTITLEMENT:com.apple.security.exception.nano-paired-storage.subpath.read-write}")
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.avatar")
+	(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+	(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry/${ANY_UUID}/NanoPreferencesSync/NanoDomains/${ENTITLEMENT:com.apple.security.exception.nano-preference.read-write}")
+	(subpath-prefix "${HOME}/Media")
+	(extension com.apple.app-sandbox.read-write)
+	(extension com.apple.im.transcode)
+	(extension com.apple.security.exception.files.home-relative-path.read-write)
+	(extension com.apple.security.exception.files.absolute-path.read-write)
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.MobileSMS")
+	(subpath-prefix "${HOME}/Library/Caches/com.apple.imtranscoding.IMTranscoderAgent")
+	(entitlement-load 120)
+	(entitlement-load 125)
+	(require-all
+		(literal "/private/var/")
+		(require-not (regex #"^/private/var/mobile/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/euser[0-9]+/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/[-0-9A-F]+/Library/Caches/GeoServices/tguid[.]bin$" #"^/private/var/Users/[^/]+/Library/Caches/GeoServices/tguid[.]bin$")))
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent")
+			(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.MobileSMS")))
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.imtranscoding.IMTranscoderAgent")
+			(subpath-prefix "${HOME}/Library/Caches/com.apple.nsurlsessiond/Downloads/com.apple.MobileSMS")))
+	(require-all
+		(extension com.apple.sandbox.system-group)
+		(require-any
+			(require-all
+				(entitlement-load 136)
+				(require-any
+					(entitlement-load 125)
+					(require-all
+						(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+						(require-any
+							(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+							(entitlement-load 125)))))
+			(require-all
+				(entitlement-load 204)
+				(require-any
+					(entitlement-load 125)
+					(require-all
+						(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/.com.apple.")
+						(require-any
+							(regex #"/private/var/containers/Shared/SystemGroup/[UNSUPPORTED]+/")
+							(entitlement-load 125)))))))
+	(require-all
+		(extension com.apple.sandbox.system-container)
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/.com.apple.")
+		(regex #"/private/var/containers/Data/System/[UNSUPPORTED]+/")))
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal-prefix "${HOME}/Library/Caches")
+			(require-all
+				(literal-prefix "${FRONT_USER_HOME}/Library/DeviceRegistry")
+				(process-attribute is-apple-signed-executable))
+			(require-all
+				(literal "/private/var/")
+				(regex #"^/private/var/mobile/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/euser[0-9]+/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/[-0-9A-F]+/Library/DeviceRegistry/[-0-9A-Z]+$" #"^/private/var/Users/[^/]+/Library/DeviceRegistry/[-0-9A-Z]+$")
+				(subpath-prefix "${FRONT_USER_HOME}")))))
+(allow file-write-data
+	(literal "/dev/aes_0")
+	(require-all
+		(require-not (literal "/dev/urandom"))
+		(require-not (literal "/dev/random"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/dtracehelper")
+			(literal "/dev/zero"))))
+(allow file-write-xattr
+	(entitlement-load 125)
+	(require-all
+		(xattr "com.apple.metadata:com_apple_backup_excludeItem")
+		(require-any
+			(require-all
+				(extension com.apple.sandbox.system-container)
+				(entitlement-load 120))
+			(require-all
+				(extension com.apple.sandbox.system-group)
+				(require-any
+					(require-all
+						(entitlement-load 136)
+						(require-any
+							(entitlement-load 125)
+							(require-all
+								(literal "/private/var/containers/Shared/SystemGroup/")
+								(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))
+					(require-all
+						(entitlement-load 204)
+						(require-any
+							(entitlement-load 125)
+							(require-all
+								(literal "/private/var/containers/Shared/SystemGroup/")
+								(regex #"^/private/var/containers/Shared/SystemGroup/[^/]+/" #"^/private/var/containers/Shared/SystemGroup/[^/]+$"))))))))
+	(require-all
+		(literal "/private/var/containers/Data/System/")
+		(regex #"^/private/var/containers/Data/System/[^/]+/" #"^/private/var/containers/Data/System/[^/]+$")))
+(allow fs-quota*)
+(allow fs-quota-get)
+(allow fs-quota-on)
+(allow fs-quota-off)
+(allow fs-quota-set*)
+(allow fs-quota-set-limits)
+(allow fs-quota-set-usage)
+(allow fs-quota-stat)
+(allow fs-quota-sync)
+(allow fs-snapshot-mount)
+(allow iokit-get-properties)
+(allow iokit-open-user-client
+	(iokit-user-client-class "IOSurfaceSendRight")
+	(iokit-user-client-class "AppleJPEGDriverUserClient")
+	(iokit-user-client-class "IOSurfaceAcceleratorClient")
+	(iokit-user-client-class "AGXCommandQueue")
+	(iokit-user-client-class "AGXDevice")
+	(iokit-user-client-class "IOSurfaceRootUserClient")
+	(iokit-user-client-class "IOMobileFramebufferUserClient")
+	(extension com.apple.security.exception.iokit-user-client-class)
+	(require-any (iokit-user-client-class "IOAccelDevice2")
+(iokit-user-client-class "IOAccelContext2")
+(iokit-user-client-class "IOAccelSharedUserClient2"))
+	(iokit-user-client-class "IOGPUDeviceUserClient")
+	(iokit-connection "IOGraphicsAccelerator2")
+	(iokit-connection "IOGPU")
+	(require-any (iokit-user-client-class "IOAccelDevice")
+(iokit-user-client-class "IOAccelContext")
+(iokit-user-client-class "IOAccelSubmitter2")
+(iokit-user-client-class "IOAccelSharedUserClient"))
+	(iokit-user-client-class "AGXSharedUserClient")
+	(iokit-user-client-class "AppleKeyStoreUserClient"))
+(allow iokit-open-service)
+(allow lsopen)
+(allow mach-bootstrap)
+(allow mach-cross-domain-lookup)
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-lookup
+	(global-name "com.apple.coremedia.compressionsession")
+	(global-name "com.apple.mediaserverd")
+	(global-name "com.apple.mobileassetd")
+	(global-name "com.apple.coremedia.sandboxserver.xpc")
+	(global-name "com.apple.locationd.synchronous")
+	(global-name "com.apple.coremedia.decompressionsession")
+	(global-name "com.apple.commcenter.xpc")
+	(global-name "com.apple.pluginkit.pkd")
+	(global-name "com.apple.coremedia.samplebufferaudiorenderer.xpc")
+	(global-name "com.apple.accountsd.accountmanager")
+	(global-name "com.apple.CARenderServer")
+	(require-any (global-name "com.apple.cvmsServ")
+(global-name "com.apple.gpumemd.source"))
+	(global-name "com.apple.audio.AudioSession")
+	(global-name "com.apple.audio.AudioComponentRegistrar")
+	(require-any (global-name "com.apple.coremedia.remotequeue")
+(global-name "com.apple.coremedia.routingcontext.xpc")
+(global-name "com.apple.coremedia.audiodeviceclock.xpc")
+(global-name "com.apple.coremedia.capturesource")
+(global-name "com.apple.coremedia.capturesession"))
+	(global-name "com.apple.mobileassetd.v2")
+	(global-name "com.apple.coremedia.figcontentkeysession.xpc")
+	(global-name "com.apple.coremedia.figcpecryptor")
+	(global-name "com.apple.coremedia.sts")
+	(global-name "com.apple.assetsd.changehub")
+	(global-name "com.apple.coremedia.samplegenerator.xpc")
+	(global-name "com.apple.springboard.backgroundappservices")
+	(global-name "com.apple.coremedia.formatreader.xpc")
+	(global-name "com.apple.frontboard.systemappservices")
+	(global-name "com.apple.marco")
+	(global-name "com.apple.coremedia.endpoint.xpc")
+	(require-any (global-name "com.apple.coremedia.videotarget.xpc")
+(global-name "com.apple.coremedia.assetcacheinspector"))
+	(global-name "com.apple.trustd")
+	(global-name "com.apple.locationd.registration")
+	(global-name "com.apple.coremedia.remaker")
+	(global-name "com.apple.airplay.apsynccontroller.xpc")
+	(global-name "com.apple.photos.service")
+	(global-name "com.apple.PersistentURLTranslator.Gatekeeper")
+	(global-name "com.apple.itunesstored.xpc")
+	(global-name "com.apple.backboard.hid.services")
+	(xpc-service-name "com.apple.coremedia.compressionsession.xpc")
+	(global-name "com.apple.coremedia.videocompositor")
+	(xpc-service-name "com.apple.coremedia.decompressionsession.xpc")
+	(require-any (global-name "com.apple.geod")
+(global-name "com.apple.nanomaps.xpc.GeoServices"))
+	(global-name "com.apple.coremedia.systemcontroller.xpc")
+	(global-name "com.apple.nfcd.hwmanager")
+	(global-name "com.apple.itunescloudd.xpc")
+	(global-name "com.apple.coremedia.admin")
+	(global-name "com.apple.coremedia.asset.xpc")
+	(global-name "com.apple.pairedsyncd.syncstate")
+	(global-name "com.apple.pegasus")
+	(require-any (global-name "com.apple.coremedia.mutablemovie.xpc")
+(global-name "com.apple.coremedia.mutablecomposition.xpc"))
+	(global-name "com.apple.coremedia.visualcontext.xpc")
+	(global-name "com.apple.privacyaccountingd")
+	(require-any (global-name "com.apple.coremedia.routediscoverer.xpc")
+(global-name "com.apple.coremedia.volumecontroller.xpc"))
+	(xpc-service-name "com.apple.MTLCompilerService")
+	(xpc-service-name "com.apple.AGXCompilerService")
+	(global-name "com.apple.coremedia.sandboxserver")
+	(global-name "com.apple.coremedia.assetimagegenerator.xpc")
+	(global-name "com.apple.mobilecheckpoint.checkpointd")
+	(global-name "com.apple.coremedia.routingsessionmanager.xpc")
+	(global-name "com.apple.coremedia.player.xpc")
+	(global-name "com.apple.coremedia.audioprocessingtap.xpc")
+	(global-name "com.apple.locationd.spi")
+	(global-name "com.apple.coremedia.customurlloader.xpc")
+	(global-name "com.apple.backboard.hid-services.xpc")
+	(global-name "com.apple.nano.nanoregistry.paireddeviceregistry")
+	(global-name "com.apple.coremedia.samplebufferrendersynchronizer.xpc")
+	(global-name "com.apple.coremedia.endpointremotecontrolsession.xpc")
+	(extension com.apple.pluginkit.plugin-service)
+	(global-name "com.apple.commcenter.coretelephony.xpc")
+	(global-name "com.apple.coremedia.cpeprotector.xpc")
+	(require-all
+		(extension com.apple.security.exception.mach-lookup.local-name)
+		(local-name-regex #".+"))
+	(require-all
+		(extension com.apple.security.exception.mach-lookup.global-name)
+		(global-name-regex #".+"))
+	(require-all
+		(xpc-service-name "com.apple.WebKit")
+		(require-any
+			(global-name "com.apple.system.logger")
+			(global-name "com.apple.managedconfiguration.profiled.public")
+			(global-name "com.apple.mobilegestalt.xpc")
+			(global-name "com.apple.cfprefsd.daemon")
+			(global-name "com.apple.diagnosticd")
+			(require-any (global-name "com.apple.lsd")
+(global-name "com.apple.lsd.icons")
+(global-name "com.apple.coreservices.lsuseractivitymanager.xpc"))
+			(local-name "com.apple.cfprefsd.agent")
+			(global-name "com.apple.logd.events")
+			(global-name "com.apple.runningboard")
+			(global-name "com.apple.hangtracerd")
+			(global-name "com.apple.system.libinfo.muser")
+			(global-name "com.apple.appsupport.cplogd")
+			(require-any (global-name "com.apple.lsd.open")
+(global-name "com.apple.duetknowledged.activity"))
+			(require-any (global-name "com.apple.lsd.openurl")
+(global-name "com.apple.lsd.advertisingidentifiers"))
+			(global-name "com.apple.analyticsd")
+			(global-name "com.apple.ctkd.token-client")
+			(global-name "com.apple.CoreAuthentication.daemon")
+			(global-name "com.apple.lsd.mapdb")
+			(global-name "com.apple.cfprefsd.agent")
+			(global-name "com.apple.distributed_notifications@1v3")
+			(global-name "com.apple.aggregated")
+			(global-name "com.apple.logd")
+			(global-name "com.apple.tccd")
+			(global-name "com.apple.containermanagerd")
+			(xpc-service-name-regex #".+")
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(require-any
+					(global-name "com.apple.osanalytics.osanalyticshelper")
+					(global-name "com.apple.SharedWebCredentials")
+					(global-name "com.apple.Honeybee.event-notify")
+					(global-name "com.apple.datamigrator")))
+			(require-all
+				(global-name "com.apple.coreduetd.people")
+				(entitlement-load 377))
+			(require-all
+				(global-name "com.apple.system.notification_center")
+				(entitlement-load 684))
+			(require-all
+				(process-attribute is-apple-signed-executable)
+				(global-name "com.apple.mobile.usermanagerd.xpc")))))
+(allow necp-client-open)
+(allow nvram*)
+(allow nvram-delete)
+(allow nvram-get)
+(allow nvram-set)
+(allow process-info*)
+(allow process-info-codesignature)
+(allow process-info-dirtycontrol)
+(allow process-info-ledger)
+(allow process-info-listpids)
+(allow process-info-rusage)
+(allow process-info-pidinfo)
+(allow process-info-pidfdinfo)
+(allow process-info-pidfileportinfo)
+(allow process-info-setcontrol)
+(allow socket-option*)
+(allow socket-option-set)
+(allow syscall*)
+(allow syscall-mach
+	(syscall-number-bitmask-regex exit | read | write | open | sys_close | link | unlink | chmod | chown | getfsstat | getpid | getuid | geteuid | sendmsg | access | chflags | fchflags | kill | getppid | getegid | sigaction | getgid | sigprocmask | sigpending | sigaltstack | ioctl | readlink | umask | msync | munmap | mprotect | madvise | sys_fcntl | fsync | setpriority | socket | connect | getpriority | setsockopt | sigsuspend | gettimeofday | getrusage | getsockopt | readv | writev | fchown | fchmod | rename | sys_flock | sendto | mkdir | rmdir | utimes | futimes | pread | pwrite | statfs | fstatfs | quotactl | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | sigreturn | stat | sys_fstat | lstat | pathconf | getrlimit | setrlimit | mmap | lseek | ftruncate | sysctl | open_dprotected_np | getattrlist | setattrlist | fgetattrlist | fsetattrlist | getxattr | setxattr | fsetxattr | removexattr | fremovexattr | listxattr | fsctl | ffsctl | shm_open | shm_unlink | sem_open | sem_close | sys_sysctlbyname | stat_extended | lstat_extended | sys_fstat_extended | chmod_extended | fchmod_extended | gettid | mkdir_extended | shared_region_check_np | psynch_rw_longrdlock | psynch_rw_yieldwrlock | psynch_rw_downgrade | psynch_rw_upgrade | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvsignal | psynch_cvwait | psynch_rw_rdlock | psynch_rw_wrlock | psynch_rw_unlock | psynch_rw_unlock2 | psynch_cvclrprepost | issetugid | __pthread_kill | __pthread_sigmask | __sigwait | __disable_threadsignal | __pthread_markcancel | __pthread_canceled | __semwait_signal | proc_info | stat64 | sys_fstat64 | lstat64 | stat64_extended | lstat64_extended | sys_fstat64_extended | getdirentries64 | statfs64 | fstatfs64 | getfsstat64 | __pthread_chdir | __pthread_fchdir | bsdthread_create | bsdthread_terminate | kqueue | lchown | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sendmsg_nocancel | sys_fcntl_nocancel | connect_nocancel | sigsuspend_nocancel | readv_nocancel | writev_nocancel | sendto_nocancel | pread_nocancel | pwrite_nocancel | __sigwait_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | guarded_open_np | guarded_close_np | guarded_kqueue_np | change_fdguard_np | proc_rlimit_control | connectx | getattrlistbulk | clonefileat | openat | openat_nocancel | faccessat | fchmodat | fchownat | fstatat | fstatat64 | linkat | unlinkat | mkdirat | bsdthread_ctl | guarded_open_dprotected_np | mremap_encrypted | getentropy | necp_open | necp_client_action | __channel_open | __channel_get_info | __channel_sync | __channel_get_opt | __channel_set_opt | sys_ulock_wait | sys_ulock_wake | fclonefileat | terminate_with_payload | abort_with_payload | setattrlistat | os_fault_with_payload | kqueue_workloop_ctl | objc_bp_assist_cfg_np | shared_region_map_and_slide_2_np | sys_preadv | sys_preadv_nocancel | sys_ulock_wait2 | debug_syscall_reject))
+(allow sysctl*)
+(allow sysctl-write
+	(entitlement-load 912)
+	(extension com.apple.security.exception.sysctl.read-write)
+	(extension com.apple.security.exception.sysctl.read-only)
+	(require-any (sysctl-name "kern.proc.")
+(sysctl-name "kern.procargs2."))
+	(sysctl-name "kern.bootsessionuuid")
+	(require-all
+		(sysctl-name "sysctl.proc_native")
+		(require-any
+			(sysctl-name "vm.loadavg")
+			(require-any (sysctl-name "hw.model")
+(sysctl-name "hw.logicalcpu_max")
+(sysctl-name "hw.physicalcpu_max"))
+			(require-any (sysctl-name "hw.byteorder")
+(sysctl-name "hw.cachelinesize_compat"))
+			(require-any (sysctl-name "hw.physmem")
+(sysctl-name "hw.nperflevels")
+(sysctl-name "hw.logicalcpu")
+(sysctl-name "hw.l3cachesize")
+(sysctl-name "hw.l1dcachesize")
+(sysctl-name "hw.l1icachesize")
+(sysctl-name "hw.cachesize")
+(sysctl-name "hw.cputype")
+(sysctl-name "hw.cpufamily")
+(sysctl-name "hw.cpusubfamily"))
+			(require-any (sysctl-name "kern.wq_limit_cooperative_threads")
+(sysctl-name "hw.target")
+(sysctl-name "hw.cpufrequency")
+(sysctl-name "hw.cpufrequency_compat")
+(sysctl-name "hw.busfrequency")
+(sysctl-name "hw.busfrequency_compat")
+(sysctl-name "hw.l3settings")
+(sysctl-name "hw.l2settings")
+(sysctl-name "hw.l2cachesize_compat")
+(sysctl-name "hw.l1dcachesize_compat")
+(sysctl-name "hw.l1icachesize_compat"))
+			(require-any (sysctl-name "hw.optional.")
+(sysctl-name "hw.perflevel")
+(sysctl-name "hw.pagesize")
+(sysctl-name "hw.cacheconfig")
+(sysctl-name "kern.hv_vmm_present"))
+			(require-any (sysctl-name "kern.ostype")
+(sysctl-name "kern.osrelease"))
+			(require-any (sysctl-name "kern.ngroups")
+(sysctl-name "kern.usrstack")
+(sysctl-name "kern.saved_ids")
+(sysctl-name "kern.monotonicclock")
+(sysctl-name "kern.monotoniclock_offset_usecs"))
+			(require-any (sysctl-name "hw.memsize")
+(sysctl-name "hw.machine"))
+			(sysctl-name "kern.hostname")
+			(sysctl-name "hw.product")
+			(require-any (sysctl-name "hw.activecpu")
+(sysctl-name "hw.pagesize_compat"))
+			(sysctl-name "kern.osversion")
+			(sysctl-name "hw.tbfrequency_compat")
+			(sysctl-name "kern.maxfilesperproc")
+			(require-any (sysctl-name "hw.l2cachesize")
+(sysctl-name "hw.cachelinesize"))
+			(sysctl-name "kern.memorystatus_level")
+			(require-any (sysctl-name "kern.maxproc")
+(sysctl-name "kern.boottime")
+(sysctl-name "kern.clockrate")
+(sysctl-name "kern.development")
+(sysctl-name "hw.usermem")
+(sysctl-name "hw.l3cachesize_compat")
+(sysctl-name "hw.cpusubtype")
+(sysctl-name "hw.cpu64bit_capable"))
+			(sysctl-name "kern.version")
+			(sysctl-name "hw.ncpu")
+			(sysctl-name "hw.physicalcpu")
+			(require-any (sysctl-name "kern.secure_kernel")
+(sysctl-name "kern.osproductversion")
+(sysctl-name "kern.osvariant_status"))
+			(require-any (sysctl-name "kern.waketime")
+(sysctl-name "machdep.virtual_address_size")
+(sysctl-name "security.mac.sandbox.sentinel"))
+			(sysctl-name "sysctl.name2oid")
+			(require-any (sysctl-name "kern.hostid")
+(sysctl-name "hw.tbfrequency")
+(sysctl-name "hw.cpufrequency_max"))
+			(sysctl-name "hw.vectorunit")
+			(sysctl-name "kern.maxvnodes")
+			(sysctl-name "kern.usrstack64")
+			(require-all
+				(sysctl-name "kern.bootargs")
+				(process-attribute is-apple-signed-executable))
+			(require-all
+				(sysctl-name "kern.argmax")
+				(process-attribute is-apple-signed-executable))
+			(require-all
+				(sysctl-name "kern.proc.pid.")
+				(process-attribute is-apple-signed-executable)))))
+(allow system-fsctl)
+(allow system-memorystatus-control)
+(allow system-necp-client-action)
+(allow system-nfssvc)
+(allow system-reboot)
+(allow managed-preference-read
+	(preference-domain "com.apple.locationd")
+	(preference-domain "com.apple.Metal")
+	(preference-domain "com.apple.MobileSMS")
+	(preference-domain "com.apple.UIKit")
+	(preference-domain "com.apple.AppSupport")
+	(preference-domain "com.apple.iokit.IOMobileGraphicsFamily")
+	(preference-domain "com.apple.logging")
+	(preference-domain "com.apple.mms_override")
+	(preference-domain "com.apple.coremedia")
+	(preference-domain "com.apple.coreaudio")
+	(preference-domain "com.apple.GEO")
+	(preference-domain "com.apple.ET")
+	(preference-domain "com.apple.mobileipod")
+	(preference-domain "kCFPreferencesAnyApplication")
+	(preference-domain "com.apple.demo-settings")
+	(preference-domain "com.apple.avfoundation")
+	(preference-domain "com.apple.mobileslideshow")
+	(preference-domain "com.apple.opengl")
+	(preference-domain "com.apple.carrier")
+	(preference-domain "com.apple.NanoRegistry")
+	(preference-domain "com.apple.imtranscoding.IMTranscoderAgent")
+	(preference-domain "com.apple.passd")
+	(preference-domain "com.apple.pairedsync")
+	(preference-domain "com.apple.MobileAsset")
+	(preference-domain "com.apple.marco")
+	(preference-domain "com.apple.corevideo")
+	(extension com.apple.security.exception.shared-preference.read-write)
+	(extension com.apple.security.exception.shared-preference.read-only)
+	(preference-domain "com.apple.hangtracer")
+	(preference-domain "com.apple.Accessibility")
+	(preference-domain "com.apple.da")
+	(require-all
+		(process-attribute is-apple-signed-executable)
+		(require-any
+			(preference-domain "com.apple.itunesstored")
+			(preference-domain "com.apple.security")
+			(entitlement-load 5001))))
+(allow user-preference-write
+	(preference-domain "kCFPreferencesAnyApplication")
+	(extension com.apple.security.exception.managed-preference.read-only))
+(allow storage-class-map
+	(preference-domain "com.apple.imtranscoding.IMTranscoderAgent"))

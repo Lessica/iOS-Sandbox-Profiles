@@ -1,0 +1,81 @@
+(version 1)
+(deny default)
+(allow file-map-executable
+	(subpath "/System/Library")
+	(subpath "/usr/lib"))
+(allow file-read*
+	(literal "/dev/dtracehelper")
+	(literal "/dev/null")
+	(literal "/dev/zero")
+	(literal "/dev/random")
+	(literal "/dev/urandom")
+	(literal "/private/etc/fstab")
+	(literal "/private/etc/hosts")
+	(require-any (literal "/private/etc/group")
+(literal "/private/etc/services"))
+	(literal "/private/etc/passwd")
+	(literal "/private/etc/protocols")
+	(literal "/")
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+			(subpath "/private/var/db/dyld")
+			(subpath "/private/var/db/timezone"))))
+(allow file-read-data
+	(require-not (literal "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist")))
+(allow file-read-metadata
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-any
+			(literal "/private/etc/localtime")
+			(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+			(subpath "/private/var/db/timezone"))))
+(allow file-test-existence)
+(allow file-write-data
+	(require-all
+		(require-not (literal "/dev/dtracehelper"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/zero"))))
+(allow fs-quota*)
+(allow fs-quota-get)
+(allow fs-quota-on)
+(allow fs-quota-off)
+(allow fs-quota-set*)
+(allow fs-quota-set-limits)
+(allow fs-quota-set-usage)
+(allow fs-quota-stat)
+(allow fs-quota-sync)
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center"))
+(allow mach-bootstrap)
+(allow(cc 3169 9d77 dcf7) mach-kernel-endpoint)
+(allow mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.diagnosticd"))
+		(require-any
+			(global-name "com.apple.logd")
+			(global-name "com.apple.system.notification_center"))))
+(allow process-info-codesignature)
+(allow socket-option-set)
+(allow syscall*)
+(allow syscall-mach
+	(syscall-number-bitmask-regex exit | read | write | open | sys_close | unlink | chmod | getfsstat | getpid | getuid | geteuid | sendmsg | access | chflags | fchflags | kill | getegid | sigaction | getgid | sigprocmask | sigpending | sigaltstack | ioctl | readlink | umask | munmap | mprotect | madvise | sys_fcntl | socket | connect | sigsuspend | gettimeofday | getrusage | readv | writev | fchmod | sendto | mkdir | rmdir | utimes | futimes | pread | pwrite | statfs | fstatfs | quotactl | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | sigreturn | stat | sys_fstat | lstat | pathconf | getrlimit | setrlimit | mmap | lseek | sysctl | getattrlist | fsetattrlist | setxattr | fsetxattr | removexattr | fremovexattr | shm_open | sys_sysctlbyname | stat_extended | lstat_extended | sys_fstat_extended | chmod_extended | fchmod_extended | gettid | mkdir_extended | shared_region_check_np | psynch_rw_longrdlock | psynch_rw_yieldwrlock | psynch_rw_downgrade | psynch_rw_upgrade | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvsignal | psynch_cvwait | psynch_rw_rdlock | psynch_rw_wrlock | psynch_rw_unlock | psynch_rw_unlock2 | psynch_cvclrprepost | process_policy | issetugid | __pthread_kill | __pthread_sigmask | __sigwait | __disable_threadsignal | __pthread_markcancel | __pthread_canceled | proc_info | stat64 | sys_fstat64 | lstat64 | stat64_extended | lstat64_extended | sys_fstat64_extended | getdirentries64 | statfs64 | fstatfs64 | getfsstat64 | __pthread_chdir | __pthread_fchdir | bsdthread_create | bsdthread_terminate | kevent | bsdthread_register | workq_open | workq_kernreturn | kevent64 | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sendmsg_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | readv_nocancel | writev_nocancel | sendto_nocancel | pread_nocancel | pwrite_nocancel | __sigwait_nocancel | __semwait_signal_nocancel | fsgetpath | guarded_close_np | proc_rlimit_control | getattrlistbulk | openat | openat_nocancel | fchmodat | fstatat | fstatat64 | unlinkat | mkdirat | bsdthread_ctl | csrctl | mremap_encrypted | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | setattrlistat | os_fault_with_payload | objc_bp_assist_cfg_np))
+(allow sysctl*
+	(machtrap-number-bitmask-regex MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | machtrap_number_17 | MSC_thread_self_trap | MSC_thread_self_trap | MSC_thread_self_trap | MSC_mach_reply_port | MSC_semaphore_signal_thread_trap | MSC_semaphore_signal_trap | MSC_semaphore_signal_trap | MSC_mach_generate_activity_id | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until))
+(allow sysctl-write
+	(require-any (sysctl-name "hw.logicalcpu_max")
+(sysctl-name "hw.physicalcpu_max"))
+	(sysctl-name "hw.memsize")
+	(require-any (sysctl-name "kern.secure_kernel")
+(sysctl-name "kern.osvariant_status")
+(sysctl-name "kern.osproductversion")))
+(allow system-fsctl)
+(allow system-nfssvc)
+(allow system-reboot
+	(privilege-id "PRIV_GLOBAL_PROC_INFO"))

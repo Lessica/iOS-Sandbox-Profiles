@@ -1,0 +1,22 @@
+(version 1)
+(allow default)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "IOUserUserClient"))
+		(require-not (iokit-user-client-class "AppleBCMWLANUserClient"))
+		(require-not (iokit-user-client-class "IOMobileFramebufferUserClient"))
+		(require-not (extension com.apple.app-sandbox.iokit-client))
+		(require-any (iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.exception.iokit-user-client-class}")
+(iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.iokit-user-client-class}"))))
+(deny iokit-set-properties
+	(require-all (require-not (iokit-user-client-class "IOUserService"))
+(require-not (iokit-user-client-class "AppleBCMWLANCore")))
+	(require-not (iokit-property "PlatformConfig")))
+(deny job-creation)
+(deny mach-issue-extension)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny system-kas-info)
+(deny storage-class-map)

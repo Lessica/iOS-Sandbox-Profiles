@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-lookup)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex write | wait4 | pipe | setrlimit | getxattr | posix_spawn | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | psynch_cvclrprepost | write_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | sys_fileport_makefd | sys_ulock_wait | sys_ulock_wake)))
+(deny (with send-signal UNSUPPORTED) syscall-mach)

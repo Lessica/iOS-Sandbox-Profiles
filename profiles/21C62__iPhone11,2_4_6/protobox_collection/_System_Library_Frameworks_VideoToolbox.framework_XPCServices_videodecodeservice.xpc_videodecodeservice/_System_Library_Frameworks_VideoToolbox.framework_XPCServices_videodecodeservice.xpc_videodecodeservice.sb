@@ -1,0 +1,58 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny ipc*)
+(deny ipc-posix*)
+(deny ipc-posix-issue-extension)
+(deny ipc-posix-sem*)
+(deny ipc-posix-sem-create)
+(deny ipc-posix-sem-open)
+(deny ipc-posix-sem-post)
+(deny ipc-posix-sem-unlink)
+(deny ipc-posix-sem-wait)
+(deny ipc-posix-shm*)
+(deny ipc-posix-shm-read-data)
+(deny ipc-posix-shm-write*)
+(deny ipc-posix-shm-write-create)
+(deny ipc-posix-shm-write-data)
+(deny ipc-posix-shm-write-unlink)
+(deny ipc-sysv*)
+(deny ipc-sysv-msg)
+(deny ipc-sysv-sem)
+(deny ipc-sysv-shm)
+(deny mach-issue-extension)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-all
+		(require-not (syscall-number-bitmask-regex exit | open | getfsstat | getpid | getuid | geteuid | sys_crossarch_trap | sys_dup | getegid | getgid | mprotect | sys_fcntl | pread | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | sysctl | fsctl | sys_sysctlbyname | gettid | shared_region_check_np | proc_info | getfsstat64 | sys_fcntl_nocancel | pread_nocancel | fsgetpath | openat | fstatat | fstatat64 | abort_with_payload | memorystatus_available_memory | map_with_linking_np))
+		(require-any
+			(syscall-number sigaltstack)
+			(require-all
+				(syscall-number fstatat)
+				(syscall-number sys_crossarch_trap)
+				(syscall-number fstatat64)
+				(syscall-number sys_dup)
+				(syscall-number open)
+				(syscall-number openat)
+				(require-any
+					(require-all
+						(syscall-number memorystatus_control)
+						(debug-mode))
+					(require-all
+						(syscall-number getfsstat64)
+						(syscall-number getfsstat)
+						(syscall-number map_with_linking_np)))))))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_mach_wait_until)))
+(deny syscall-mig
+	(require-not (cc 05f1 4240 02b5)))
+(deny system-fcntl
+	(require-not (fcntl-command-bitmask-regex F_UNLCK | fnctl_number_49 | fnctl_number_98 | fnctl_number_97)))
+(deny system-necp-client-action)
+(deny storage-class-map)

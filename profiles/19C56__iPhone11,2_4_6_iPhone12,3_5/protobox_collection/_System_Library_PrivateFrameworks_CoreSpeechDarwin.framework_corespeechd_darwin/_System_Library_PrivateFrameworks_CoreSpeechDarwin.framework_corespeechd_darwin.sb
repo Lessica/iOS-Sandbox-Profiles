@@ -1,0 +1,4 @@
+(version 1)
+(allow default)
+(deny iokit-open-user-client
+	(iokit-user-client-class "AppleKeyStoreUserClient"))

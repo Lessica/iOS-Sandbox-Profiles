@@ -1,0 +1,10 @@
+{
+  "source_firmware": "/Volumes/HighPoint/Firmwares/iPhone12,1_26.2_23C55_Restore.ipsw",
+  "ios_major": 26,
+  "operations_count": 195,
+  "collections": [
+    "builtin_collection",
+    "platform_collection",
+    "autobox_collection"
+  ]
+}

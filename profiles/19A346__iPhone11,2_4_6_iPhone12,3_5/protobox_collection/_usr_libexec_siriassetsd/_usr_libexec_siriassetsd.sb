@@ -1,0 +1,6 @@
+(version 1)
+(allow default)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(global-name "com.apple.logd")))

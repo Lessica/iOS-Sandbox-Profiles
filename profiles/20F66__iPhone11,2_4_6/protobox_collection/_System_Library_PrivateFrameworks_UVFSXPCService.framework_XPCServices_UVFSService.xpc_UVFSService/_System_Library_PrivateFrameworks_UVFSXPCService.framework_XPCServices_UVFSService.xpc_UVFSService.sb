@@ -1,0 +1,56 @@
+(version 1)
+(allow default)
+(deny file-ioctl
+	(require-all
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 76)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 71)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 65)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 24)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 67)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 70)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 22)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 64)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 29)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 31)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 66)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 77)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 25)))
+		(require-not (ioctl-command-regex [UNSUPPORTED](_IO "d" 79)))))
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-user-client
+	(require-all
+		(require-not (iokit-user-client-class "AppleLIFSUserClient"))
+		(require-not (extension com.apple.app-sandbox.iokit-client))))
+(deny iokit-open-service
+	(require-not (iokit-user-client-class "com_apple_filesystems_lifs")))
+(deny iokit-set-properties)
+(deny mach-issue-extension)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.diagnosticd"))
+		(require-all (require-not (global-name "com.apple.filesystems.fskitd"))
+(require-not (global-name "com.apple.filesystems.userfs_helper"))
+(require-not (global-name "com.apple.filesystems.localLiveFiles"))
+(require-not (global-name "com.apple.filesystems.livefileproviderd")))
+		(require-not (global-name "com.apple.logd.events"))
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.system.libinfo.muser"))
+		(require-not (global-name "com.apple.spotlight.userfs"))
+		(require-not (extension com.apple.app-sandbox.mach))
+		(require-not (global-name "com.apple.analyticsd"))
+		(require-not (extension com.apple.webkit.extension.mach))
+		(require-not (extension com.apple.pluginkit.plugin-service))
+		(require-not (global-name "com.apple.iokit.powerdxpc"))
+		(require-not (global-name "com.apple.cfprefsd.daemon"))
+		(require-not (global-name "com.apple.logd"))
+		(global-name "com.apple.PowerManagement.control")))
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | read | write | open | sys_close | wait4 | getfsstat | getpid | getuid | geteuid | access | kill | sys_dup | pipe | getegid | sigaction | getgid | sigprocmask | ioctl | munmap | mprotect | madvise | sys_fcntl | fsync | socket | connect | gettimeofday | writev | sendto | pread | pwrite | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | pathconf | getrlimit | setrlimit | mmap | lseek | sysctl | getattrlist | getxattr | fsctl | posix_spawn | shm_open | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvsignal | psynch_cvwait | psynch_rw_rdlock | psynch_rw_wrlock | psynch_rw_unlock | psynch_cvclrprepost | aio_return | aio_suspend | aio_error | aio_read | issetugid | __pthread_kill | __pthread_sigmask | __disable_threadsignal | __semwait_signal | proc_info | stat64 | sys_fstat64 | lstat64 | getdirentries64 | fstatfs64 | getfsstat64 | bsdthread_create | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | getattrlistbulk | openat | fstatat | fstatat64 | bsdthread_ctl | mach_eventlink_signal_wait_until | getentropy | sys_ulock_wait | sys_ulock_wake | abort_with_payload | os_fault_with_payload | objc_bp_assist_cfg_np | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_73 | machtrap_number_75 | MSC_mach_wait_until)))
+(deny system-fcntl
+	(require-all
+		(require-not (fcntl-command F_SETFD))
+		(fcntl-command F_FULLFSYNC)))

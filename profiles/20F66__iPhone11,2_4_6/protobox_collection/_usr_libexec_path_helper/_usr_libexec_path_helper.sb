@@ -1,0 +1,15 @@
+(version 1)
+(allow default)
+(deny generic-issue-extension)
+(deny iokit-issue-extension)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-issue-extension)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl
+	(ioctl-command-regex [UNSUPPORTED](_IO "t" 19)))
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | write | open | sys_close | sys_fchdir | getfsstat | getpid | getuid | geteuid | access | sys_dup | getegid | sigaction | getgid | sigaltstack | ioctl | msync | munmap | mprotect | madvise | sys_fcntl | select | fsync | socket | connect | sigsuspend | gettimeofday | sendto | pread | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | kdebug_trace | sigreturn | getrlimit | setrlimit | mmap | sysctl | open_dprotected_np | getattrlist | fsctl | shm_open | sys_sysctlbyname | gettid | shared_region_check_np | psynch_cvbroad | psynch_cvsignal | psynch_rw_rdlock | psynch_rw_wrlock | psynch_rw_unlock | psynch_cvclrprepost | issetugid | __pthread_kill | __pthread_canceled | __semwait_signal | proc_info | stat64 | sys_fstat64 | getfsstat64 | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | __mac_syscall | pselect | pselect_nocancel | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | wait4_nocancel | msync_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | writev_nocancel | __semwait_signal_nocancel | fsgetpath | getattrlistbulk | openat | fstatat | fstatat64 | thread_selfusage | getentropy | abort_with_payload | objc_bp_assist_cfg_np | proc_info_extended_id | map_with_linking_np)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_thread_self_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_mach_wait_until)))

@@ -1,0 +1,10 @@
+{
+  "source_firmware": "/Volumes/HighPoint/Firmwares/iPhone11,2,iPhone11,4,iPhone11,6_18.6_22G86_Restore.ipsw",
+  "ios_major": 18,
+  "operations_count": 192,
+  "collections": [
+    "builtin_collection",
+    "platform_collection",
+    "autobox_collection"
+  ]
+}

@@ -1,0 +1,438 @@
+(version 1)
+(deny default)
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes"))))
+(allow file-lock)
+(allow file-map-executable
+	(subpath "/usr/lib")
+	(subpath "/System/Library")
+	(require-all
+		(require-not (subpath "/Developer/Library"))
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes"))))
+(allow file-read*
+	(require-any (literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist"))
+	(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+	(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+	(literal-prefix "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+	(require-all
+		(debug-mode)
+		(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.TelephonyUtilities/SharePlayActivityImages")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+(subpath-prefix "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+(subpath-prefix "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath "/private/var/tmp/com.apple.messages")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.identityservicesd")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.identityservicesd"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(regex #"/private/var/PersonaVolumes/[UNSUPPORTED]+/Containers/Data/[UNSUPPORTED]+/[UNSUPPORTED]+/tmp/com[UNSUPPORTED]apple[UNSUPPORTED]MobileSMS/?")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(require-not (literal "/private/var"))
+		(require-all (require-not (subpath "/AppleInternal/Library/VideoCodecs"))
+(require-not (subpath "/usr/standalone/firmware"))
+(require-not (subpath "/private/xarts"))
+(require-not (subpath "/private/var/wireless/baseband_data")))
+		(require-not (subpath "/private/var/hardware"))
+		(require-not (subpath "/private/var/MobileSoftwareUpdate"))
+		(require-not (literal "/dev"))
+		(require-any
+			(literal "/dev/random")
+			(literal "/")
+			(literal "/private/etc/fstab")
+			(literal "/private/preboot")
+			(literal "/dev/null")
+			(literal "/private")
+			(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+			(literal "/dev/urandom")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(require-any (literal "/private/etc/group")
+(literal "/private/etc/protocols"))
+			(subpath "/System/Cryptexes")
+			(literal "/dev/zero")
+			(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+			(literal "/System")
+			(literal "/private/etc/hosts")
+			(subpath "/private/preboot/Cryptexes")
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(subpath "/System")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")))))
+	(require-all
+		(require-any (subpath "/private/var/tmp/com.apple.imtransferagent")
+(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.imtransferagent"))
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(literal "/private/var/")
+		(subpath-prefix "${FRONT_USER_HOME}")
+		(regex #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/mobile/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/euser[0-9]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/[-0-9A-F]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS/" #"^/private/var/Users/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS$")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath-prefix "${PROCESS_TEMP_DIR}/com.apple.messages")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read)))
+	(require-all
+		(subpath-prefix "${HOME}/Library/SMS")
+		(require-any
+			(extension com.apple.app-sandbox.read)
+			(extension com.apple.blastdoor.read))))
+(allow file-read-metadata
+	(require-any (literal-prefix "${FRONT_USER_HOME}")
+(literal-prefix "${FRONT_USER_HOME}/Library/Preferences"))
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-not (literal "/private/var/run/syslog"))
+		(require-any
+			(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+			(subpath "/private/var/db/timezone")
+			(literal "/private/etc/localtime"))))
+(allow file-test-existence)
+(allow file-write*
+	(require-all
+		(literal "/private/var/cores/")
+		(regex #"^/private/var/cores/.+[.]core$")
+		(process-attribute is-apple-signed-executable)))
+(allow file-write-data
+	(require-all
+		(require-not (literal "/dev/dtracehelper"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/zero"))))
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "platform-name")
+		(iokit-user-client-class "IOPlatformExpertDevice"))
+	(require-all
+		(iokit-user-client-class "IOPlatformDevice")
+		(require-any
+			(require-any (iokit-property "product-description")
+(iokit-property "device-perf-memory-class")
+(iokit-property "compatible-device-fallback")
+(iokit-property "graphics-featureset-class")
+(iokit-property "graphics-featureset-fallbacks")
+(iokit-property "artwork-display-gamut")
+(iokit-property "artwork-dynamic-displaymode")
+(iokit-property "artwork-device-idiom")
+(iokit-property "artwork-device-subtype"))
+			(iokit-property "product-id")
+			(iokit-property "artwork-scale-factor")
+			(iokit-property "soc-generation")
+			(iokit-property "iommu-present")))
+	(require-all
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-user-client-class "AppleM2ScalerCSCDriver"))
+	(require-all
+		(iokit-user-client-class "AppleAVD")
+		(require-any
+			(iokit-property "AVCSupported")
+			(iokit-property "HEVCCanDecodeTileToCanvas"))))
+(allow iokit-open-user-client
+	(iokit-user-client-class "IOSurfaceRootUserClient"))
+(allow iokit-open-service
+	(iokit-user-client-class "AGXFamilyAccelerator")
+	(iokit-user-client-class "IOSurfaceRoot"))
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center"))
+(allow mach-bootstrap
+	(state-flag))
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-lookup
+	(global-name "com.apple.logd")
+	(global-name "com.apple.system.notification_center")
+	(require-all
+		(require-not (xpc-service-name-regex #".+"))
+		(require-not (global-name "com.apple.analyticsd"))
+		(require-not (global-name "com.apple.audio.AudioComponentRegistrar"))
+		(require-not (global-name "com.apple.audio.toolbox.reporting.service"))
+		(require-not (global-name "com.apple.CARenderServer"))
+		(require-not (global-name "com.apple.coremedia.mediaparserd.utilities"))
+		(require-not (global-name "com.apple.mobileassetd.v2"))
+		(require-not (global-name "com.apple.mobilegestalt.xpc"))
+		(require-not (global-name "com.apple.powerlog.plxpclogger.xpc"))
+		(global-name "com.apple.system.logger")))
+(allow network-outbound
+	(literal "/private/var/run/syslog"))
+(allow process-codesigning)
+(allow process-legacy-codesigning-entitlements-blob-get)
+(allow process-legacy-codesigning-entitlements-der-blob-get)
+(allow process-legacy-codesigning-status-get)
+(allow syscall-unix
+	(syscall-number-bitmask-regex exit | read | write | open | sys_close | unlink | chmod | chown | getuid | geteuid | access | chflags | fchflags | kill | sys_dup | ioctl | munmap | mprotect | madvise | sys_fcntl | socket | connect | gettimeofday | writev | fchown | fchmod | utimes | futimes | pwrite | csops | csops_audittoken | kdebug_typefilter | kdebug_trace_string | kdebug_trace64 | getrlimit | setrlimit | mmap | lseek | sysctl | getattrlist | setxattr | fsetxattr | removexattr | fremovexattr | shm_open | sys_sysctlbyname | chmod_extended | fchmod_extended | psynch_rw_rdlock | psynch_rw_wrlock | psynch_rw_unlock | issetugid | proc_info | stat64 | sys_fstat64 | lstat64 | getdirentries64 | fstatfs64 | getfsstat64 | lchown | bsdthread_register | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | read_nocancel | write_nocancel | open_nocancel | sys_close_nocancel | sys_fcntl_nocancel | writev_nocancel | pwrite_nocancel | openat | openat_nocancel | fchmodat | fchownat | fstatat64 | unlinkat | getentropy | objc_bp_assist_cfg_np)
+	(require-all
+		(require-not (syscall-number necp_open))
+		(require-not (syscall-number necp_client_action))
+		(require-any
+			(require-all
+				(syscall-number psynch_rw_upgrade)
+				(state-flag))
+			(require-all
+				(syscall-number sigprocmask)
+				(state-flag))
+			(require-all
+				(syscall-number sigsuspend_nocancel)
+				(state-flag))
+			(require-all
+				(syscall-number __pthread_chdir)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_cvwait)
+				(state-flag))
+			(require-all
+				(syscall-number memorystatus_available_memory)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_rw_yieldwrlock)
+				(state-flag))
+			(require-all
+				(syscall-number sys_ulock_wait)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_cvbroad)
+				(state-flag))
+			(require-all
+				(syscall-number setattrlistat)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_cvsignal)
+				(state-flag))
+			(require-all
+				(syscall-number abort_with_payload)
+				(state-flag))
+			(require-all
+				(syscall-number bsdthread_ctl)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_rw_unlock2)
+				(state-flag))
+			(require-all
+				(syscall-number __channel_open)
+				(state-flag))
+			(require-all
+				(syscall-number pathconf)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_mutexdrop)
+				(state-flag))
+			(require-all
+				(syscall-number mkdir)
+				(state-flag))
+			(require-all
+				(syscall-number getgid)
+				(state-flag))
+			(require-all
+				(syscall-number process_policy)
+				(state-flag))
+			(require-all
+				(syscall-number sys_ulock_wait2)
+				(state-flag))
+			(require-all
+				(syscall-number fsetattrlist)
+				(state-flag))
+			(require-all
+				(syscall-number faccessat)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_rw_longrdlock)
+				(state-flag))
+			(require-all
+				(syscall-number __pthread_sigmask)
+				(state-flag))
+			(require-all
+				(syscall-number statfs64)
+				(state-flag))
+			(require-all
+				(syscall-number __semwait_signal_nocancel)
+				(state-flag))
+			(require-all
+				(syscall-number bsdthread_terminate)
+				(state-flag))
+			(require-all
+				(syscall-number getrusage)
+				(state-flag))
+			(require-all
+				(syscall-number rmdir)
+				(state-flag))
+			(require-all
+				(syscall-number pread)
+				(state-flag))
+			(require-all
+				(syscall-number sys_ulock_wake)
+				(state-flag))
+			(require-all
+				(syscall-number getattrlistbulk)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_cvclrprepost)
+				(state-flag))
+			(require-all
+				(syscall-number umask)
+				(state-flag))
+			(require-all
+				(syscall-number __pthread_kill)
+				(state-flag))
+			(require-all
+				(syscall-number os_fault_with_payload)
+				(state-flag))
+			(require-all
+				(syscall-number bsdthread_create)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_mutexwait)
+				(state-flag))
+			(require-all
+				(syscall-number getxattr)
+				(state-flag))
+			(require-all
+				(syscall-number __pthread_fchdir)
+				(state-flag))
+			(require-all
+				(syscall-number readlink)
+				(state-flag))
+			(require-all
+				(syscall-number change_fdguard_np)
+				(state-flag))
+			(require-all
+				(syscall-number psynch_rw_downgrade)
+				(state-flag))
+			(require-all
+				(syscall-number listxattr)
+				(state-flag))
+			(require-all
+				(syscall-number __disable_threadsignal)
+				(state-flag))
+			(require-all
+				(require-not (state-flag))
+				(require-any
+					(syscall-number map_with_linking_np)
+					(syscall-number sigaction)
+					(syscall-number fstatfs64)
+					(syscall-number getegid)
+					(syscall-number madvise)
+					(syscall-number kdebug_typefilter)
+					(syscall-number getpid)
+					(syscall-number workq_open)
+					(syscall-number kdebug_trace_string)
+					(syscall-number workq_kernreturn)
+					(syscall-number gettimeofday)
+					(syscall-number getrlimit)
+					(syscall-number stat64_extended)
+					(syscall-number socket)
+					(syscall-number gettid)
+					(syscall-number psynch_rw_wrlock)
+					(syscall-number getentropy)
+					(syscall-number sys_fstat64)
+					(syscall-number getuid)
+					(syscall-number mmap)
+					(syscall-number psynch_rw_unlock)
+					(syscall-number lstat64)
+					(syscall-number 372)
+					(syscall-number kdebug_trace64)
+					(syscall-number setrlimit)
+					(syscall-number psynch_rw_rdlock)
+					(syscall-number stat64)
+					(syscall-number read)
+					(syscall-number getattrlist)
+					(syscall-number issetugid)
+					(syscall-number kevent_id)
+					(syscall-number getdirentries64)
+					(syscall-number geteuid)
+					(syscall-number fstatat64)
+					(syscall-number munmap)
+					(syscall-number fsgetpath)
+					(syscall-number shared_region_check_np)
+					(syscall-number lseek)
+					(syscall-number read_nocancel)
+					(syscall-number mprotect)
+					(syscall-number kevent_qos)
+					(syscall-number openat)
+					(syscall-number fstatat)
+					(syscall-number open)
+					(syscall-number sys_crossarch_trap)
+					(syscall-number getfsstat)
+					(require-all
+						(syscall-number memorystatus_control)
+						(debug-mode)))))))
+(allow syscall-mach
+	(machtrap-number-bitmask-regex MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | machtrap_number_17 | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | MSC_pfz_exit | machtrap_number_65 | machtrap_number_75 | MSC_mach_wait_until | MSC_mach_wait_until | MSC_mach_timebase_info_trap | machtrap_number_97)
+	(machtrap-number MSC__kernelrpc_mach_port_extract_member_trap)
+	(machtrap-number MSC_pid_for_task)
+	(machtrap-number MSC_thread_self_trap)
+	(machtrap-number MSC_mach_voucher_extract_attr_recipe_trap)
+	(machtrap-number MSC__kernelrpc_mach_port_get_attributes_trap))
+(allow syscall-mig
+	(cc 35ee b64c b649)
+	(require-all
+		(kernel-mig-routine 325)
+		(require-not (state-flag))))
+(allow sysctl-read
+	(require-any (sysctl-name "hw.model")
+(sysctl-name "hw.logicalcpu_max")
+(sysctl-name "hw.physicalcpu_max"))
+	(sysctl-name "kern.osversion")
+	(sysctl-name "hw.pagesize_compat")
+	(sysctl-name "kern.maxfilesperproc")
+	(require-any (sysctl-name "hw.activecpu")
+(sysctl-name "kern.secure_kernel"))
+	(require-any (sysctl-name "hw.cpufamily")
+(sysctl-name "hw.logicalcpu")
+(sysctl-name "hw.nperflevels"))
+	(sysctl-name "hw.physicalcpu")
+	(sysctl-name "hw.optional.neon_fp16")
+	(sysctl-name "vm.malloc_ranges")
+	(require-any (sysctl-name "hw.perflevel")
+(sysctl-name "kern.hv_vmm_present"))
+	(require-any (sysctl-name "hw.machine")
+(sysctl-name "hw.memsize")
+(sysctl-name "kern.osproductversion")
+(sysctl-name "kern.osvariant_status"))
+	(sysctl-name "security.mac.lockdown_mode_state")
+	(sysctl-name "hw.cachelinesize"))
+(allow system-fcntl
+	(fcntl-command-bitmask-regex F_UNLCK | F_RDLCK | fnctl_number_49 | fnctl_number_49 | fnctl_number_58 | fnctl_number_98 | fnctl_number_97 | fnctl_number_98))
+(allow system-mac-syscall)
+(allow system-privilege
+	(privilege-id "PRIV_GLOBAL_PROC_INFO"))
+(allow process-exec-update-label)

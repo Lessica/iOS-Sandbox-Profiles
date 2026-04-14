@@ -1,0 +1,24 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-user-client
+	(require-any (iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.iokit-user-client-class}")
+(iokit-user-client-class-prefix "${ENTITLEMENT:com.apple.security.exception.iokit-user-client-class}")))
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-lookup)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny (with send-signal UNSUPPORTED) syscall-unix)
+(deny (with send-signal UNSUPPORTED) syscall-mach)
+(deny sysctl-write
+	(sysctl-name "vm.footprint_suspend")
+	(sysctl-name "vm.task_no_footprint_for_debug")
+	(sysctl-name "kern.wq_limit_cooperative_threads"))
+(deny system-fcntl
+	(require-all
+		(fcntl-command F_GETFL)
+		(fcntl-command F_GETPATH)
+		(fcntl-command F_CHECK_LV)
+		(fcntl-command F_ADDFILESIGS_RETURN)))

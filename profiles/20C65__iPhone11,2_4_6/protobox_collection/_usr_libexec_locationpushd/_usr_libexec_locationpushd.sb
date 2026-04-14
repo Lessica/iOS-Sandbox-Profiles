@@ -1,0 +1,17 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.system.notification_center"))
+		(require-not (global-name "com.apple.apsd"))
+		(require-not (global-name "com.apple.logd"))))
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex write | open | sys_close | wait4 | getpid | getuid | geteuid | access | pipe | getegid | sigaction | ioctl | munmap | mprotect | madvise | sys_fcntl | pread | csops | kdebug_typefilter | kdebug_trace64 | setrlimit | mmap | lseek | sysctl | getattrlist | getxattr | posix_spawn | shm_open | sys_sysctlbyname | gettid | shared_region_check_np | psynch_mutexwait | psynch_mutexdrop | psynch_cvbroad | psynch_cvwait | psynch_cvclrprepost | issetugid | __disable_threadsignal | proc_info | stat64 | sys_fstat64 | bsdthread_terminate | bsdthread_register | workq_open | workq_kernreturn | kevent_qos | kevent_id | __mac_syscall | write_nocancel | sys_close_nocancel | sys_fcntl_nocancel | sigsuspend_nocancel | __semwait_signal_nocancel | fsgetpath | sys_fileport_makefd | openat | bsdthread_ctl | getentropy | sys_ulock_wait | sys_ulock_wake | objc_bp_assist_cfg_np | sys_ulock_wait2)))
+(deny syscall-mach
+	(require-not (machtrap-number-bitmask-regex machtrap_number_9 | machtrap_number_9 | MSC__kernelrpc_mach_vm_purgable_control_trap | machtrap_number_17 | MSC__kernelrpc_mach_port_mod_refs_trap | MSC__kernelrpc_mach_port_deallocate_trap | machtrap_number_17 | MSC_thread_self_trap | MSC__kernelrpc_mach_port_destruct_trap | MSC_thread_self_trap | MSC_semaphore_signal_all_trap | MSC_semaphore_signal_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC__kernelrpc_mach_port_unguard_trap | MSC_macx_swapoff | machtrap_number_65 | machtrap_number_73 | machtrap_number_74 | MSC_mach_wait_until | MSC_mach_wait_until)))

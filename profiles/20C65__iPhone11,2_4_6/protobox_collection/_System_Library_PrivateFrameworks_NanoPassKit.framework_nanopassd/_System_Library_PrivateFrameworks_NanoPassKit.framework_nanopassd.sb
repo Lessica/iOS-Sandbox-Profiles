@@ -1,0 +1,12 @@
+(version 1)
+(allow default)
+(deny file-ioctl)
+(deny iokit-open-service)
+(deny iokit-set-properties)
+(deny mach-lookup)
+(deny process-exec*)
+(deny process-exec-interpreter)
+(deny socket-ioctl)
+(deny syscall-unix
+	(require-not (syscall-number-bitmask-regex exit | abort_with_payload)))
+(deny (with send-signal UNSUPPORTED) syscall-mach)
